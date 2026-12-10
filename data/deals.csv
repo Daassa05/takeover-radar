@@ -1,0 +1,68 @@
+target,ticker,country,sector,announced,date_precision,acquirer,acquirer_country,acquirer_type,gulf_buyer
+Aveva Group,AVV.L,United Kingdom,Technology,2022-08-17,month,Schneider Electric,France,strategic,0
+Covestro,1COV.DE,Germany,Materials,2024-10-01,day,ADNOC,United Arab Emirates,sovereign,1
+Darktrace,DARK.L,United Kingdom,Technology,2024-04-26,day,Thoma Bravo,United States,financial,0
+Hargreaves Lansdown,HL.L,United Kingdom,Financials,2024-04-15,month,"CVC, Nordic Capital and ADIA",United Kingdom,financial,1
+Spirent Communications,SPT.L,United Kingdom,Technology,2024-03-04,month,Keysight Technologies,United States,strategic,0
+DS Smith,SMDS.L,United Kingdom,Materials,2024-03-26,month,International Paper,United States,strategic,0
+Britvic,BVIC.L,United Kingdom,Consumer Staples,2024-07-08,day,Carlsberg,Denmark,strategic,0
+Dechra Pharmaceuticals,DPH.L,United Kingdom,Health Care,2023-04-13,month,EQT,Sweden,financial,0
+Network International,NETW.L,United Kingdom,Financials,2023-04-20,month,Brookfield,Canada,financial,0
+Wincanton,WIN.L,United Kingdom,Industrials,2024-01-17,month,GXO Logistics,United States,strategic,0
+Micro Focus,MCRO.L,United Kingdom,Technology,2022-08-25,day,OpenText,Canada,strategic,0
+Biffa,BIFF.L,United Kingdom,Industrials,2022-01-10,month,Energy Capital Partners,United States,financial,0
+Ultra Electronics,ULE.L,United Kingdom,Industrials,2021-07-16,month,Advent International (Cobham),United States,financial,0
+Meggitt,MGGT.L,United Kingdom,Industrials,2021-08-02,day,Parker-Hannifin,United States,strategic,0
+Wm Morrison Supermarkets,MRW.L,United Kingdom,Consumer Staples,2021-06-19,month,Clayton Dubilier & Rice,United States,financial,0
+Avast,AVST.L,United Kingdom,Technology,2021-07-14,day,NortonLifeLock,United States,strategic,0
+Cobham,COB.L,United Kingdom,Industrials,2019-07-25,day,Advent International,United States,financial,0
+GKN,GKN.L,United Kingdom,Industrials,2018-01-12,day,Melrose Industries,United Kingdom,strategic,0
+Sky,SKY.L,United Kingdom,Communication Services,2018-02-27,day,Comcast,United States,strategic,0
+Shire,SHP.L,United Kingdom,Health Care,2018-03-28,day,Takeda,Japan,strategic,0
+ARM Holdings,ARM.L,United Kingdom,Technology,2016-07-18,day,SoftBank,Japan,strategic,0
+Inmarsat,ISAT.L,United Kingdom,Communication Services,2019-03-01,month,"Apax, Warburg Pincus, CPPIB and OTPP",United Kingdom,financial,0
+Merlin Entertainments,MERL.L,United Kingdom,Consumer Discretionary,2019-06-28,month,Kirkbi and Blackstone,Denmark,financial,0
+G4S,GFS.L,United Kingdom,Industrials,2020-09-14,month,Allied Universal,United States,strategic,0
+Signature Aviation,SIG.L,United Kingdom,Industrials,2021-01-12,month,"Blackstone, GIP and Cascade",United States,financial,0
+RSA Insurance Group,RSA.L,United Kingdom,Financials,2020-11-05,day,Intact Financial and Tryg,Canada,strategic,0
+John Menzies,MNZS.L,United Kingdom,Industrials,2022-03-14,month,Agility / National Aviation Services,Kuwait,strategic,1
+Hotel Chocolat,HOTC.L,United Kingdom,Consumer Staples,2023-11-16,day,Mars,United States,strategic,0
+Spectris,SXS.L,United Kingdom,Technology,2025-06-09,month,KKR,United States,financial,0
+International Distribution Services,IDS.L,United Kingdom,Industrials,2024-04-17,month,EP Group,Czech Republic,strategic,0
+Direct Line Insurance,DLG.L,United Kingdom,Financials,2024-12-06,month,Aviva,United Kingdom,strategic,0
+Renewi,RWI.L,United Kingdom,Industrials,2025-02-03,month,Macquarie,Australia,financial,0
+Alphawave IP,AWE.L,United Kingdom,Technology,2025-04-02,month,Qualcomm,United States,strategic,0
+Deliveroo,ROO.L,United Kingdom,Consumer Discretionary,2025-04-25,month,DoorDash,United States,strategic,0
+John Wood Group,WG.L,United Kingdom,Energy,2025-04-22,month,Sidara,United Arab Emirates,strategic,1
+Just Eat,JE.L,United Kingdom,Consumer Discretionary,2019-07-29,day,Takeaway.com,Netherlands,strategic,0
+Software AG,SOW.DE,Germany,Technology,2023-04-21,day,Silver Lake,United States,financial,0
+Encavis,ECV.DE,Germany,Utilities,2024-03-14,day,KKR,United States,financial,0
+Synlab,SYAB.DE,Germany,Health Care,2023-04-24,month,Cinven,United Kingdom,financial,0
+Aareal Bank,ARL.DE,Germany,Financials,2021-10-11,month,Advent International and Centerbridge,United States,financial,0
+Osram Licht,OSR.DE,Germany,Industrials,2019-07-03,month,ams,Austria,strategic,0
+Deutsche Wohnen,DWNI.DE,Germany,Real Estate,2021-05-25,day,Vonovia,Germany,strategic,0
+SimCorp,SIM.CO,Denmark,Technology,2023-04-27,day,Deutsche Börse,Germany,strategic,0
+Chr. Hansen,CHR.CO,Denmark,Materials,2022-12-12,day,Novozymes,Denmark,strategic,0
+Swedish Match,SWMA.ST,Sweden,Consumer Staples,2022-05-11,day,Philip Morris International,United States,strategic,0
+Adevinta,ADE.OL,Norway,Communication Services,2023-11-21,month,Permira and Blackstone,United Kingdom,financial,0
+Tikkurila,TIK1V.HE,Finland,Materials,2020-12-18,month,PPG Industries,United States,strategic,0
+Vifor Pharma,VIFN.SW,Switzerland,Health Care,2021-12-14,day,CSL,Australia,strategic,0
+Credit Suisse,CSGN.SW,Switzerland,Financials,2023-03-19,day,UBS,Switzerland,strategic,0
+Autogrill,AGL.MI,Italy,Consumer Discretionary,2022-07-11,day,Dufry,Switzerland,strategic,0
+Tod's,TOD.MI,Italy,Consumer Discretionary,2024-02-12,month,L Catterton,United States,financial,0
+Neoen,NEOEN.PA,France,Utilities,2024-05-30,day,Brookfield,Canada,financial,0
+Albioma,ABIO.PA,France,Utilities,2022-04-28,day,KKR,United States,financial,0
+Lagardere,MMB.PA,France,Communication Services,2022-02-21,month,Vivendi,France,strategic,0
+Suez,SEV.PA,France,Utilities,2020-08-30,month,Veolia,France,strategic,0
+Exclusive Networks,EXN.PA,France,Technology,2024-07-18,month,CD&R and Permira,United States,financial,0
+Esker,ALESK.PA,France,Technology,2024-09-16,month,Bridgepoint,United Kingdom,financial,0
+GrandVision,GVNV.AS,Netherlands,Consumer Discretionary,2019-07-31,day,EssilorLuxottica,France,strategic,0
+Intertrust,INTER.AS,Netherlands,Financials,2021-12-06,month,CSC,United States,strategic,0
+Accell Group,ACCEL.AS,Netherlands,Consumer Discretionary,2021-12-07,month,KKR,United States,financial,0
+Abertis,ABE.MC,Spain,Industrials,2017-05-15,day,Atlantia and ACS,Italy,strategic,0
+Applus Services,APPS.MC,Spain,Industrials,2023-06-01,month,Apollo and TDR Capital,United States,financial,0
+Euskaltel,EKT.MC,Spain,Communication Services,2021-03-28,day,MasMovil,Spain,strategic,0
+MasMovil,MAS.MC,Spain,Communication Services,2020-06-12,month,"KKR, Cinven and Providence",United States,financial,0
+Atlantia,ATL.MI,Italy,Industrials,2022-04-11,month,Edizione and Blackstone,Italy,financial,0
+Cerved Group,CERV.MI,Italy,Industrials,2021-03-08,month,ION Group,Ireland,strategic,0
+Siemens Gamesa,SGRE.MC,Spain,Industrials,2022-05-21,day,Siemens Energy,Germany,strategic,0

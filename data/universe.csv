@@ -1,0 +1,226 @@
+ticker,name,country,sector
+SHEL.L,Shell,United Kingdom,Energy
+BP.L,BP,United Kingdom,Energy
+AZN.L,AstraZeneca,United Kingdom,Health Care
+GSK.L,GSK,United Kingdom,Health Care
+HSBA.L,HSBC,United Kingdom,Financials
+BARC.L,Barclays,United Kingdom,Financials
+LLOY.L,Lloyds Banking Group,United Kingdom,Financials
+NWG.L,NatWest Group,United Kingdom,Financials
+STAN.L,Standard Chartered,United Kingdom,Financials
+LGEN.L,Legal & General,United Kingdom,Financials
+AV.L,Aviva,United Kingdom,Financials
+PRU.L,Prudential,United Kingdom,Financials
+SDR.L,Schroders,United Kingdom,Financials
+ABDN.L,Aberdeen Group,United Kingdom,Financials
+ULVR.L,Unilever,United Kingdom,Consumer Staples
+DGE.L,Diageo,United Kingdom,Consumer Staples
+BATS.L,British American Tobacco,United Kingdom,Consumer Staples
+IMB.L,Imperial Brands,United Kingdom,Consumer Staples
+TSCO.L,Tesco,United Kingdom,Consumer Staples
+SBRY.L,J Sainsbury,United Kingdom,Consumer Staples
+ABF.L,Associated British Foods,United Kingdom,Consumer Staples
+RKT.L,Reckitt Benckiser,United Kingdom,Consumer Staples
+RIO.L,Rio Tinto,United Kingdom,Materials
+AAL.L,Anglo American,United Kingdom,Materials
+GLEN.L,Glencore,United Kingdom,Materials
+ANTO.L,Antofagasta,United Kingdom,Materials
+MNDI.L,Mondi,United Kingdom,Materials
+CRDA.L,Croda International,United Kingdom,Materials
+JMAT.L,Johnson Matthey,United Kingdom,Materials
+VOD.L,Vodafone Group,United Kingdom,Communication Services
+BT-A.L,BT Group,United Kingdom,Communication Services
+ITV.L,ITV,United Kingdom,Communication Services
+WPP.L,WPP,United Kingdom,Communication Services
+NG.L,National Grid,United Kingdom,Utilities
+SSE.L,SSE,United Kingdom,Utilities
+CNA.L,Centrica,United Kingdom,Utilities
+SVT.L,Severn Trent,United Kingdom,Utilities
+UU.L,United Utilities,United Kingdom,Utilities
+PNN.L,Pennon Group,United Kingdom,Utilities
+BA.L,BAE Systems,United Kingdom,Industrials
+RR.L,Rolls-Royce Holdings,United Kingdom,Industrials
+IAG.L,International Airlines Group,United Kingdom,Industrials
+EZJ.L,easyJet,United Kingdom,Industrials
+SMIN.L,Smiths Group,United Kingdom,Industrials
+IMI.L,IMI,United Kingdom,Industrials
+WEIR.L,Weir Group,United Kingdom,Industrials
+RTO.L,Rentokil Initial,United Kingdom,Industrials
+BAB.L,Babcock International,United Kingdom,Industrials
+SRP.L,Serco Group,United Kingdom,Industrials
+MRO.L,Melrose Industries,United Kingdom,Industrials
+REL.L,RELX,United Kingdom,Industrials
+EXPN.L,Experian,United Kingdom,Industrials
+LAND.L,Land Securities,United Kingdom,Real Estate
+BLND.L,British Land,United Kingdom,Real Estate
+SGRO.L,Segro,United Kingdom,Real Estate
+DLN.L,Derwent London,United Kingdom,Real Estate
+SGE.L,Sage Group,United Kingdom,Technology
+HLMA.L,Halma,United Kingdom,Technology
+RMV.L,Rightmove,United Kingdom,Communication Services
+AUTO.L,Auto Trader Group,United Kingdom,Communication Services
+OCDO.L,Ocado Group,United Kingdom,Consumer Staples
+BRBY.L,Burberry Group,United Kingdom,Consumer Discretionary
+JD.L,JD Sports Fashion,United Kingdom,Consumer Discretionary
+NXT.L,Next,United Kingdom,Consumer Discretionary
+KGF.L,Kingfisher,United Kingdom,Consumer Discretionary
+WTB.L,Whitbread,United Kingdom,Consumer Discretionary
+IHG.L,InterContinental Hotels Group,United Kingdom,Consumer Discretionary
+ENT.L,Entain,United Kingdom,Consumer Discretionary
+SN.L,Smith & Nephew,United Kingdom,Health Care
+HIK.L,Hikma Pharmaceuticals,United Kingdom,Health Care
+CVSG.L,CVS Group,United Kingdom,Health Care
+SAP.DE,SAP,Germany,Technology
+IFX.DE,Infineon Technologies,Germany,Technology
+SIE.DE,Siemens,Germany,Industrials
+DTE.DE,Deutsche Telekom,Germany,Communication Services
+ALV.DE,Allianz,Germany,Financials
+MUV2.DE,Munich Re,Germany,Financials
+DBK.DE,Deutsche Bank,Germany,Financials
+CBK.DE,Commerzbank,Germany,Financials
+BAS.DE,BASF,Germany,Materials
+EVK.DE,Evonik Industries,Germany,Materials
+LXS.DE,Lanxess,Germany,Materials
+WCH.DE,Wacker Chemie,Germany,Materials
+BAYN.DE,Bayer,Germany,Health Care
+FRE.DE,Fresenius,Germany,Health Care
+MRK.DE,Merck KGaA,Germany,Health Care
+VOW3.DE,Volkswagen,Germany,Consumer Discretionary
+MBG.DE,Mercedes-Benz Group,Germany,Consumer Discretionary
+BMW.DE,BMW,Germany,Consumer Discretionary
+CON.DE,Continental,Germany,Consumer Discretionary
+PUM.DE,Puma,Germany,Consumer Discretionary
+ZAL.DE,Zalando,Germany,Consumer Discretionary
+EOAN.DE,E.ON,Germany,Utilities
+RWE.DE,RWE,Germany,Utilities
+VNA.DE,Vonovia,Germany,Real Estate
+LEG.DE,LEG Immobilien,Germany,Real Estate
+DHL.DE,DHL Group,Germany,Industrials
+LHA.DE,Lufthansa,Germany,Industrials
+KGX.DE,KION Group,Germany,Industrials
+G1A.DE,GEA Group,Germany,Industrials
+HEI.DE,Heidelberg Materials,Germany,Materials
+TKA.DE,thyssenkrupp,Germany,Industrials
+TTK.DE,TAKKT,Germany,Industrials
+EVD.DE,CTS Eventim,Germany,Communication Services
+P911.DE,Porsche,Germany,Consumer Discretionary
+TTE.PA,TotalEnergies,France,Energy
+MC.PA,LVMH,France,Consumer Discretionary
+KER.PA,Kering,France,Consumer Discretionary
+RMS.PA,Hermes,France,Consumer Discretionary
+OR.PA,L'Oreal,France,Consumer Staples
+BN.PA,Danone,France,Consumer Staples
+CA.PA,Carrefour,France,Consumer Staples
+RI.PA,Pernod Ricard,France,Consumer Staples
+SAN.PA,Sanofi,France,Health Care
+EL.PA,EssilorLuxottica,France,Health Care
+AIR.PA,Airbus,France,Industrials
+SAF.PA,Safran,France,Industrials
+HO.PA,Thales,France,Industrials
+SU.PA,Schneider Electric,France,Industrials
+DG.PA,Vinci,France,Industrials
+EN.PA,Bouygues,France,Industrials
+AF.PA,Air France-KLM,France,Industrials
+ALO.PA,Alstom,France,Industrials
+BNP.PA,BNP Paribas,France,Financials
+GLE.PA,Societe Generale,France,Financials
+ACA.PA,Credit Agricole,France,Financials
+CS.PA,AXA,France,Financials
+ORA.PA,Orange,France,Communication Services
+PUB.PA,Publicis Groupe,France,Communication Services
+VIV.PA,Vivendi,France,Communication Services
+ENGI.PA,Engie,France,Utilities
+VIE.PA,Veolia,France,Utilities
+AI.PA,Air Liquide,France,Materials
+ARKEMA.PA,Arkema,France,Materials
+CAP.PA,Capgemini,France,Technology
+DSY.PA,Dassault Systemes,France,Technology
+STMPA.PA,STMicroelectronics,France,Technology
+URW.PA,Unibail-Rodamco-Westfield,France,Real Estate
+COV.PA,Covivio,France,Real Estate
+ASML.AS,ASML Holding,Netherlands,Technology
+ADYEN.AS,Adyen,Netherlands,Financials
+INGA.AS,ING Groep,Netherlands,Financials
+ABN.AS,ABN AMRO,Netherlands,Financials
+AD.AS,Ahold Delhaize,Netherlands,Consumer Staples
+HEIA.AS,Heineken,Netherlands,Consumer Staples
+PHIA.AS,Philips,Netherlands,Health Care
+AKZA.AS,Akzo Nobel,Netherlands,Materials
+DSFIR.AS,DSM-Firmenich,Netherlands,Materials
+WKL.AS,Wolters Kluwer,Netherlands,Industrials
+RAND.AS,Randstad,Netherlands,Industrials
+KPN.AS,KPN,Netherlands,Communication Services
+SAN.MC,Banco Santander,Spain,Financials
+BBVA.MC,BBVA,Spain,Financials
+SAB.MC,Banco Sabadell,Spain,Financials
+IBE.MC,Iberdrola,Spain,Utilities
+ELE.MC,Endesa,Spain,Utilities
+NTGY.MC,Naturgy,Spain,Utilities
+REP.MC,Repsol,Spain,Energy
+TEF.MC,Telefonica,Spain,Communication Services
+CLNX.MC,Cellnex Telecom,Spain,Communication Services
+ITX.MC,Inditex,Spain,Consumer Discretionary
+AMS.MC,Amadeus IT Group,Spain,Technology
+FER.MC,Ferrovial,Spain,Industrials
+ACS.MC,ACS,Spain,Industrials
+AENA.MC,Aena,Spain,Industrials
+GRF.MC,Grifols,Spain,Health Care
+ENI.MI,Eni,Italy,Energy
+ENEL.MI,Enel,Italy,Utilities
+ISP.MI,Intesa Sanpaolo,Italy,Financials
+UCG.MI,UniCredit,Italy,Financials
+G.MI,Generali,Italy,Financials
+MB.MI,Mediobanca,Italy,Financials
+BMPS.MI,Banca Monte dei Paschi,Italy,Financials
+TIT.MI,Telecom Italia,Italy,Communication Services
+RACE.MI,Ferrari,Italy,Consumer Discretionary
+MONC.MI,Moncler,Italy,Consumer Discretionary
+PST.MI,Poste Italiane,Italy,Financials
+LDO.MI,Leonardo,Italy,Industrials
+PRY.MI,Prysmian,Italy,Industrials
+SRG.MI,Snam,Italy,Utilities
+TRN.MI,Terna,Italy,Utilities
+NESN.SW,Nestle,Switzerland,Consumer Staples
+NOVN.SW,Novartis,Switzerland,Health Care
+ROG.SW,Roche,Switzerland,Health Care
+UBSG.SW,UBS Group,Switzerland,Financials
+ZURN.SW,Zurich Insurance,Switzerland,Financials
+ABBN.SW,ABB,Switzerland,Industrials
+HOLN.SW,Holcim,Switzerland,Materials
+GIVN.SW,Givaudan,Switzerland,Materials
+CLN.SW,Clariant,Switzerland,Materials
+LOGN.SW,Logitech,Switzerland,Technology
+SCMN.SW,Swisscom,Switzerland,Communication Services
+NOVO-B.CO,Novo Nordisk,Denmark,Health Care
+MAERSK-B.CO,A.P. Moller-Maersk,Denmark,Industrials
+ORSTED.CO,Orsted,Denmark,Utilities
+CARL-B.CO,Carlsberg,Denmark,Consumer Staples
+VWS.CO,Vestas Wind Systems,Denmark,Industrials
+DSV.CO,DSV,Denmark,Industrials
+VOLV-B.ST,Volvo,Sweden,Industrials
+ATCO-A.ST,Atlas Copco,Sweden,Industrials
+SAND.ST,Sandvik,Sweden,Industrials
+ERIC-B.ST,Ericsson,Sweden,Technology
+HM-B.ST,H&M,Sweden,Consumer Discretionary
+SEB-A.ST,SEB,Sweden,Financials
+TELIA.ST,Telia Company,Sweden,Communication Services
+ELUX-B.ST,Electrolux,Sweden,Consumer Discretionary
+EQNR.OL,Equinor,Norway,Energy
+DNB.OL,DNB Bank,Norway,Financials
+TEL.OL,Telenor,Norway,Communication Services
+NHY.OL,Norsk Hydro,Norway,Materials
+ORK.OL,Orkla,Norway,Consumer Staples
+NOKIA.HE,Nokia,Finland,Technology
+NESTE.HE,Neste,Finland,Energy
+UPM.HE,UPM-Kymmene,Finland,Materials
+FORTUM.HE,Fortum,Finland,Utilities
+KNEBV.HE,Kone,Finland,Industrials
+ABI.BR,AB InBev,Belgium,Consumer Staples
+KBC.BR,KBC Group,Belgium,Financials
+UCB.BR,UCB,Belgium,Health Care
+SOLB.BR,Solvay,Belgium,Materials
+OMV.VI,OMV,Austria,Energy
+EBS.VI,Erste Group,Austria,Financials
+EDP.LS,EDP,Portugal,Utilities
+GALP.LS,Galp Energia,Portugal,Energy
+CRH.L,CRH,Ireland,Materials

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takeover Radar: European targets through a Gulf lens</title>
+<meta name="description" content="A quant screener estimating which listed European companies are likely to receive a takeover bid, with a back-test, an event study and a Gulf-buyer lens.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Takeover Radar</a>
+    <nav aria-label="Sections">
+      <a href="#screener">Screener</a>
+      <a href="#backtest">Back-test</a>
+      <a href="#events">Bid reactions</a>
+      <a href="#model">Model</a>
+      <a href="#gulf">Gulf capital</a>
+      <a href="#method">Method</a>
+    </nav>
+  </div>
+</header>
+<main id="top" class="wrap">
+  <div id="app" aria-live="polite">
+    <p class="loading">Loading the latest run…</p>
+  </div>
+</main>
+<aside class="drawer" id="drawer" aria-hidden="true" tabindex="-1">
+  <button class="close" id="drawer-close" type="button">Close</button>
+  <div id="drawer-body"></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<div class="tip" id="tip" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
