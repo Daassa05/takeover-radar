@@ -25,16 +25,6 @@ python3 -m http.server -d site 8000   # open http://localhost:8000
 python3 -m pytest             # tests
 ```
 
-## Publish it (one-time setup, about 10 minutes)
-
-1. Create a free GitHub account if needed, then a **new public repository** called `takeover-radar`.
-2. Upload this folder's contents (drag and drop on the repository page works, or `git push`).
-3. In the repository: **Settings > Pages > Build and deployment > Source: GitHub Actions**.
-4. **Actions** tab > "Weekly data run and deploy" > **Run workflow**. The first run downloads the data
-   and takes about 10 to 15 minutes.
-5. The site appears at `https://<your-username>.github.io/takeover-radar/`. Put that link in your
-   LinkedIn Featured section. It refreshes itself every Monday.
-
 ## Data
 
 * Prices and current valuation ratios: Yahoo Finance (via `yfinance`).
