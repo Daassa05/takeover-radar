@@ -39,6 +39,12 @@ ALIASES = {
 }
 
 
+DEAL_WORDS = re.compile(
+    r"\b(offer|bid|bidder|takeover|take-private|buyout|acquisition|acquire[sd]?|acquiring|deal|merger|"
+    r"approv\w*|clearance|cleared|regulator\w*|antitrust|competition|shareholders?|vote|scheme|tender|"
+    r"accept\w*|squeeze-out|delist\w*|sweeten\w*|counterbid|proposal|walk away)\b", re.I)
+
+
 def names_for(row) -> list[str]:
     base = [row["target"]] + ALIASES.get(row["ticker"], [])
     return sorted({n for n in base if n}, key=len, reverse=True)
@@ -122,7 +128,8 @@ def build(deals, fetcher=fetch, today: datetime | None = None, previous: dict | 
     since = (today - timedelta(days=7)).strftime("%Y-%m-%d")
     names = dict(zip(deals["ticker"], deals["target"]))
     for tk, items in out.items():
-        week += [{**it, "ticker": tk, "target": names[tk]} for it in items if it["d"] >= since]
+        # the weekly strip shows deal news only; general stock commentary stays in each deal's own list
+        week += [{**it, "ticker": tk, "target": names[tk]} for it in items if it["d"] >= since and DEAL_WORDS.search(it["t"])]
     week.sort(key=lambda x: x["d"], reverse=True)
     return {"generated": today.strftime("%Y-%m-%d %H:%M UTC"), "source": "Yahoo Finance", "deals": out, "week": week[:6]}
 

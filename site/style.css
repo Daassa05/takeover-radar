@@ -343,3 +343,9 @@ details.sample td { font-size: 13.5px; padding: 6px 10px 6px 0; }
   .lead .intro { grid-column: 2; grid-row: 1 / span 3; margin-top: 6px; }
   .lead .intro p { font-size: 15px; }
 }
+.intro-more { display: none; }
+@media (max-width: 640px) {
+  .lead .intro p:nth-of-type(n+2) { display: none; }
+  .lead .intro.open p { display: block; }
+  .intro-more { display: inline-block; font: 600 14px var(--body); color: var(--s1); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+}
