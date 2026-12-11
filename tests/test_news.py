@@ -68,3 +68,14 @@ def test_busy_note_is_a_failure():
     with pytest.raises(ValueError):
         news.parse_feed("Please limit requests to one every 5 seconds")
     assert news.parse_feed("") == []
+
+
+def test_stops_asking_when_the_source_is_down():
+    deals = arb.load()
+    calls = {"n": 0}
+    def dead(url):
+        calls["n"] += 1
+        raise TimeoutError("timed out")
+    res = news.build(deals, fetcher=dead, today=datetime(2026, 12, 11, tzinfo=timezone.utc), previous={"deals": {}})
+    assert calls["n"] == 2
+    assert all(v == [] for v in res["deals"].values())

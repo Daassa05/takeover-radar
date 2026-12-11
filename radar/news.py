@@ -130,14 +130,19 @@ def fetch(url: str, timeout: int = 30, waits=RETRY_WAITS, sleep=time.sleep) -> s
 def build(deals, fetcher=fetch, today: datetime | None = None, previous: dict | None = None) -> dict:
     today = today or datetime.now(timezone.utc)
     previous = (previous or {}).get("deals", {})
-    out, week = {}, []
+    out, week, down = {}, [], 0
     for i, (_, row) in enumerate(deals[deals["status"].isin(arb.LIVE)].iterrows()):
+        if down >= 2:                                # the source is down: keep the last lists, stop asking
+            out[row["ticker"]] = previous.get(row["ticker"], [])
+            continue
         if i and fetcher is fetch:
             time.sleep(PAUSE)
         try:
             items = parse_feed(fetcher(FEED.format(q=urllib.parse.quote(query_for(row)))))
             out[row["ticker"]] = pick(items, row, today)
-        except Exception as e:                       # keep yesterday's list if a feed fails
+            down = 0
+        except Exception as e:
+            down += 1                       # keep yesterday's list if a feed fails
             log.warning("news for %s failed: %s", row["ticker"], e)
             out[row["ticker"]] = previous.get(row["ticker"], [])
     since = (today - timedelta(days=7)).strftime("%Y-%m-%d")

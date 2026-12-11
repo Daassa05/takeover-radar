@@ -10,8 +10,8 @@
    Blue/claret pair checked for colour blindness on the paper. */
 :root {
   color-scheme: light;
-  --shell: #f4efe6; --shell-2: #ebe4d7; --on-shell: #1d1a17; --on-shell-muted: #5f5850;
-  --ground: #f4efe6; --panel: #faf7f1; --ink: #1d1a17; --muted: #5f5850; --faint: #a39a8c; --rule: #ddd4c6; --tint: #efe8dc;
+  --shell: #e8e2d8; --shell-2: #dfd8ca; --on-shell: #1d1a17; --on-shell-muted: #5f5850;
+  --ground: #e8e2d8; --panel: #f4efe6; --ink: #1d1a17; --muted: #5f5850; --faint: #a39a8c; --rule: #d3c9ba; --tint: #e3dbce;
   --s1: #1f5fa8; --s2: #1d1a17; --down: #a3243f; --model: #8a8174;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --head: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;

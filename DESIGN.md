@@ -17,9 +17,9 @@ The odds chart reuses the marks: one row per deal, a blue dot for the chance pri
 
 | Role | Value |
 |---|---|
-| Paper (ground, masthead, footer) | `#f4efe6` |
-| Panel (board, drawer) | `#faf7f1` |
-| Tint / rule | `#efe8dc` / `#ddd4c6` |
+| Paper (ground, masthead, footer) | `#e8e2d8` |
+| Panel (board, drawer) | `#f4efe6` |
+| Tint / rule | `#e3dbce` / `#d3c9ba` |
 | Ink / muted / faint | `#1d1a17` / `#5f5850` / `#a39a8c` |
 | Data: market (price, spread travelled, gains) | `#1f5fa8` |
 | Data: downside (break price, losses, negative returns) | `#a3243f` |
