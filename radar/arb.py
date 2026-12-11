@@ -156,10 +156,13 @@ def _at(series: pd.Series, when: pd.Timestamp) -> float | None:
     return None if s.empty else float(s.iloc[-1])
 
 
-def analyse_deal(row, px: Prices, today: pd.Timestamp | None = None) -> dict:
+def analyse_deal(row, px: Prices, today: pd.Timestamp | None = None, p_fit: float | None = None) -> dict:
     out = {k: row[k] for k in ("target", "ticker", "country", "sector", "currency", "acquirer", "acquirer_country",
                                 "acquirer_type", "gulf_link", "gulf_investor", "consideration", "status",
                                 "reg_risk", "conditions", "notes", "source")}
+    for k in ("status_now", "checked"):                 # the dated verification log
+        out[k] = row[k] if k in row and isinstance(row[k], str) else None
+    out["hurdle"] = bool(row["hurdle"]) if "hurdle" in row and pd.notna(row["hurdle"]) else None
     out.update(announced=row["announced"], undisturbed_price=row["undisturbed_price"],
                undisturbed_date=row["undisturbed_date"], expected_close=row["expected_close"],
                min_acceptance=row["min_acceptance"] or None, hostile=bool(row["hostile"]))
@@ -191,8 +194,9 @@ def analyse_deal(row, px: Prices, today: pd.Timestamp | None = None) -> dict:
     gain, loss = spread, max(0.0, 1.0 - fb / price)
     risk = risk_score(row, days)
     p_mkt = implied_probability(price, offer, fb)
-    p_model = analyst_probability(row, risk["score"])
-    out.update(
+    p_rule = analyst_probability(row, risk["score"])
+    p_model = p_rule if p_fit is None else float(p_fit)     # fitted on past offers when available
+    out.update(rule_prob=p_rule, 
         price=price, price_date=today, offer=offer, fallback=fb, beta=b, beta_obs=nb,
         spread=spread, days_to_close=days, annualised=annualised(spread, days),
         downside=-loss, implied_prob=p_mkt, model_prob=p_model, edge=None if p_mkt is None else p_model - p_mkt,
@@ -336,8 +340,12 @@ def announcement_study(deals_df: pd.DataFrame, px: Prices, pre: int = 20, post: 
 
 
 def run(deals_df: pd.DataFrame, daily: dict[str, pd.DataFrame], today=None) -> dict:
+    from . import completion
     px = Prices(daily)
-    analysed = [analyse_deal(r, px, today) for _, r in deals_df[deals_df["status"].isin(LIVE)].iterrows()]
+    live = deals_df[deals_df["status"].isin(LIVE)]
+    fit = completion.evaluate()
+    p_fit = completion.predict(live, fit)
+    analysed = [analyse_deal(r, px, today, p_fit.loc[i]) for i, r in live.iterrows()]
     analysed.sort(key=lambda d: -(d.get("annualised") or -9))
     closed = deals_df[deals_df["status"] == "completed"]
     return {
@@ -347,6 +355,7 @@ def run(deals_df: pd.DataFrame, daily: dict[str, pd.DataFrame], today=None) -> d
                    for _, r in closed.iterrows()],
         "book": portfolio(analysed),
         "reaction": announcement_study(deals_df, px),
+        "completion": completion.public(fit),
         "assumptions": {"prior": PRIOR, "risk_penalty": RISK_PENALTY, "hostile_penalty": HOSTILE_PENALTY,
                         "risk_weights": RISK_WEIGHTS, "beta_window": BETA_WINDOW, "kelly": "half-Kelly, max 20% per deal",
                         "copula_rho": 0.25, "markets": {**MARKETS, "other": data.MARKET}},

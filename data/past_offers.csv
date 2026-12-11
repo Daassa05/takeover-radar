@@ -1,0 +1,94 @@
+target,country,announced,bidder,acquirer_type,hostile,stock,reg_risk,cross_border,hurdle,completed,why,check
+Aveva Group,United Kingdom,2022-09,Schneider Electric,strategic,0,0,medium,1,0,1,completed,public record
+Covestro,Germany,2024-10,ADNOC,sovereign,0,0,high,1,1,1,completed after foreign-subsidies review,public record
+Darktrace,United Kingdom,2024-04,Thoma Bravo,financial,0,0,low,1,0,1,completed,public record
+Hargreaves Lansdown,United Kingdom,2024-08,"CVC, Nordic Capital and ADIA",financial,0,0,medium,1,0,1,completed,public record
+Spirent Communications,United Kingdom,2024-03,Keysight Technologies,strategic,0,0,high,1,0,1,completed (outbid Viavi),public record
+DS Smith,United Kingdom,2024-04,International Paper,strategic,0,1,medium,1,0,1,completed,public record
+Britvic,United Kingdom,2024-07,Carlsberg,strategic,0,0,medium,1,0,1,completed,public record
+Dechra Pharmaceuticals,United Kingdom,2023-06,EQT,financial,0,0,medium,1,0,1,completed,public record
+Network International,United Kingdom,2023-06,Brookfield,financial,0,0,medium,1,0,1,completed,public record
+Wincanton,United Kingdom,2024-02,GXO Logistics,strategic,0,0,high,1,0,1,completed after CMA phase 2,public record
+Micro Focus,United Kingdom,2022-08,OpenText,strategic,0,0,medium,1,0,1,completed,public record
+Biffa,United Kingdom,2022-06,Energy Capital Partners,financial,0,0,medium,1,0,1,completed,public record
+Ultra Electronics,United Kingdom,2021-08,Advent International (Cobham),financial,0,0,high,1,0,1,completed after national-security review,public record
+Meggitt,United Kingdom,2021-08,Parker-Hannifin,strategic,0,0,high,1,0,1,completed after national-security review,public record
+Wm Morrison Supermarkets,United Kingdom,2021-08,Clayton Dubilier & Rice,financial,0,0,low,1,0,1,completed (won auction),public record
+Avast,United Kingdom,2021-08,NortonLifeLock,strategic,0,1,high,1,0,1,completed after CMA phase 2,public record
+Cobham,United Kingdom,2019-07,Advent International,financial,0,0,high,1,0,1,completed,public record
+GKN,United Kingdom,2018-01,Melrose Industries,strategic,1,1,high,0,1,1,completed (hostile),public record
+Sky,United Kingdom,2018-04,Comcast,strategic,0,0,medium,1,1,1,completed (won auction),public record
+Shire,United Kingdom,2018-05,Takeda,strategic,0,1,medium,1,0,1,completed,public record
+ARM Holdings,United Kingdom,2016-07,SoftBank,strategic,0,0,low,1,0,1,completed,public record
+Inmarsat,United Kingdom,2019-03,"Apax, Warburg Pincus, CPPIB and OTPP",financial,0,0,medium,1,0,1,completed,public record
+Merlin Entertainments,United Kingdom,2019-06,Kirkbi and Blackstone,financial,0,0,low,1,0,1,completed,public record
+G4S,United Kingdom,2020-12,Allied Universal,strategic,0,0,medium,1,1,1,completed (won contest),public record
+Signature Aviation,United Kingdom,2021-03,"Blackstone, GIP and Cascade",financial,0,0,medium,1,0,1,completed,public record
+RSA Insurance Group,United Kingdom,2020-11,Intact Financial and Tryg,strategic,0,0,medium,1,0,1,completed,public record
+John Menzies,United Kingdom,2022-05,Agility / National Aviation Services,strategic,0,0,medium,1,0,1,completed,public record
+Hotel Chocolat,United Kingdom,2023-11,Mars,strategic,0,0,low,1,0,1,completed,public record
+Spectris,United Kingdom,2025-07,KKR,financial,0,0,medium,1,0,1,completed (won contest),public record
+International Distribution Services,United Kingdom,2024-05,EP Group,strategic,0,0,high,1,0,1,completed after national-security review,public record
+Direct Line Insurance,United Kingdom,2024-12,Aviva,strategic,0,1,medium,0,0,1,completed,public record
+Renewi,United Kingdom,2025-02,Macquarie,financial,0,0,medium,1,0,1,completed,public record
+Alphawave IP,United Kingdom,2025-06,Qualcomm,strategic,0,0,high,1,0,1,completed,public record
+Deliveroo,United Kingdom,2025-05,DoorDash,strategic,0,0,medium,1,0,1,completed,public record
+John Wood Group,United Kingdom,2025-09,Sidara,strategic,0,0,medium,1,0,1,completed,public record
+Just Eat,United Kingdom,2019-08,Takeaway.com,strategic,0,1,medium,1,1,1,completed (beat Prosus),public record
+Software AG,Germany,2023-04,Silver Lake,financial,0,0,medium,1,1,1,completed,public record
+Encavis,Germany,2024-03,KKR,financial,0,0,low,1,1,1,completed,public record
+Synlab,Germany,2023-04,Cinven,financial,0,0,medium,1,1,1,completed,public record
+Aareal Bank (second offer),Germany,2022-04,Advent and Centerbridge,financial,0,0,medium,1,1,1,completed above 60% threshold,https://www.aareal-bank.com/en/responsibility/reporting-on-our-progress/news/news/successful-voluntary-public-takeover-offer-by-atlantic-bidco-60-per-cent-minimum-acceptance-level-exceeded
+Osram Licht (second offer),Germany,2019-10,ams,strategic,0,0,medium,1,1,1,completed,public record
+Deutsche Wohnen (second offer),Germany,2021-08,Vonovia,strategic,0,0,medium,0,1,1,completed,public record
+SimCorp,Denmark,2023-04,Deutsche Börse,strategic,0,0,low,1,1,1,completed,public record
+Chr. Hansen,Denmark,2022-12,Novozymes,strategic,0,1,medium,0,0,1,completed,public record
+Swedish Match,Sweden,2022-05,Philip Morris International,strategic,0,0,medium,1,1,1,completed,public record
+Adevinta,Norway,2023-11,Permira and Blackstone,financial,0,0,medium,1,0,1,completed,public record
+Tikkurila,Finland,2021-01,PPG Industries,strategic,0,0,medium,1,1,1,completed (won contest),public record
+Vifor Pharma,Switzerland,2021-12,CSL,strategic,0,0,medium,1,1,1,completed,public record
+Autogrill,Italy,2022-07,Dufry,strategic,0,1,medium,1,0,1,completed,public record
+Tod's,Italy,2024-02,L Catterton,financial,0,0,low,1,1,1,completed,public record
+Neoen,France,2024-05,Brookfield,financial,0,0,medium,1,0,1,completed,public record
+Albioma,France,2022-04,KKR,financial,0,0,medium,1,1,1,completed,public record
+Lagardere,France,2022-02,Vivendi,strategic,0,0,high,0,0,1,completed after EU phase 2,public record
+Suez,France,2021-02,Veolia,strategic,1,0,high,0,1,1,completed (began hostile),public record
+Exclusive Networks,France,2024-07,CD&R and Permira,financial,0,0,medium,1,0,1,completed,public record
+Esker,France,2024-09,Bridgepoint,financial,0,0,low,1,1,1,completed,public record
+GrandVision,Netherlands,2019-07,EssilorLuxottica,strategic,0,0,high,1,0,1,completed after EU phase 2,public record
+Intertrust,Netherlands,2021-12,CSC,strategic,0,0,medium,1,1,1,completed,public record
+Accell Group,Netherlands,2021-12,KKR,financial,0,0,low,1,1,1,completed,public record
+Abertis,Spain,2018-03,Atlantia and ACS (Hochtief),strategic,0,0,high,1,1,1,completed,public record
+Applus Services,Spain,2023-06,Apollo and TDR Capital,financial,0,0,medium,1,1,1,completed (won contest),public record
+Euskaltel,Spain,2021-03,MasMovil,strategic,0,0,medium,0,0,1,completed,public record
+MasMovil,Spain,2020-06,"KKR, Cinven and Providence",financial,0,0,medium,1,1,1,completed,public record
+Atlantia,Italy,2022-04,Edizione and Blackstone,financial,0,0,medium,0,1,1,completed,public record
+Cerved Group,Italy,2021-03,ION Group,strategic,0,0,low,1,1,1,completed,public record
+Siemens Gamesa,Spain,2022-05,Siemens Energy,strategic,0,0,low,1,0,1,completed,public record
+Mediobanca,Italy,2025-01,Monte dei Paschi di Siena,strategic,1,1,high,0,1,1,completed (hostile exchange offer),public record
+Banca Popolare di Sondrio,Italy,2025-02,BPER Banca,strategic,1,1,medium,0,1,1,completed (hostile exchange offer),public record
+innogy,Germany,2018-03,E.ON,strategic,0,0,high,0,0,1,completed after EU phase 2,public record
+Syngenta,Switzerland,2016-02,ChemChina,sovereign,0,0,high,1,1,1,completed after EU and US review,public record
+Luxottica,Italy,2017-01,Essilor,strategic,0,1,high,1,0,1,completed after EU phase 2,public record
+Faiveley Transport,France,2015-07,Wabtec,strategic,0,1,high,1,0,1,completed after EU phase 2,public record
+Kabel Deutschland,Germany,2013-06,Vodafone,strategic,0,0,medium,1,1,1,completed,public record
+Celesio (second offer),Germany,2014-01,McKesson,strategic,0,0,medium,1,0,1,completed,public record
+Stada (second offer),Germany,2017-07,Bain Capital and Cinven,financial,0,0,medium,1,1,1,completed,public record
+QIAGEN (2020),Netherlands,2020-03,Thermo Fisher Scientific,strategic,0,0,medium,1,1,0,acceptance 47.0% against a 66.7% threshold,https://www.sovereignmagazine.com/article/qiagen-takeover-offer-price-per-share
+Deutsche Wohnen (first offer),Germany,2021-05,Vonovia,strategic,0,0,medium,0,1,0,acceptance below the 50% threshold,public record
+Osram Licht (first offer),Germany,2019-08,ams,strategic,0,0,medium,1,1,0,acceptance below the 62.5% threshold,public record
+Stada (first offer),Germany,2017-04,Bain Capital and Cinven,financial,0,0,medium,1,1,0,acceptance below the 67.5% threshold,public record
+Aareal Bank (first offer),Germany,2021-10,Advent and Centerbridge,financial,0,0,medium,1,1,0,acceptance below the 60% threshold,https://www.aareal-bank.com/en/media/media-centre/press-releases-transaction-announcements/press-release/takeover-offer-by-financial-investors-unsuccessful-aareal-bank-continues-to-drive-its-growth-strategy-forward
+Celesio (first offer),Germany,2013-10,McKesson,strategic,0,0,medium,1,1,0,acceptance below the 75% threshold,public record
+Rhoen-Klinikum,Germany,2012-04,Fresenius,strategic,0,0,medium,0,1,0,acceptance below the 90% threshold,public record
+Siltronic,Germany,2020-12,GlobalWafers,strategic,0,0,high,1,1,0,German foreign-investment approval not received,public record
+Aixtron,Germany,2016-05,Fujian Grand Chip,strategic,0,0,high,1,1,0,blocked on national-security grounds,public record
+NXP Semiconductors,Netherlands,2016-10,Qualcomm,strategic,0,0,high,1,1,0,Chinese antitrust approval not received,public record
+London Stock Exchange,United Kingdom,2016-03,Deutsche Börse,strategic,0,1,high,1,0,0,prohibited by the European Commission,public record
+intu properties,United Kingdom,2017-12,Hammerson,strategic,0,1,medium,0,0,0,withdrawn after bidder shareholder opposition,public record
+Perrigo,Ireland,2015-04,Mylan,strategic,1,1,medium,1,1,0,acceptance below 50%,public record
+Allergan,Ireland,2015-11,Pfizer,strategic,0,1,high,1,0,0,terminated after US tax-inversion rules,public record
+Shire (2014),United Kingdom,2014-07,AbbVie,strategic,0,1,high,1,0,0,withdrawn after US tax-inversion rules,public record
+Banco Sabadell,Spain,2024-05,BBVA,strategic,1,1,high,0,1,0,acceptance 25.5% against a 50% threshold,https://www.bbva.com/en/bbva-offer-sabadell/bbva-to-accelerate-shareholder-remuneration-following-the-lapse-of-its-offer-for-banco-sabadell/
+Banco BPM,Italy,2024-11,UniCredit,strategic,1,1,high,0,1,0,withdrawn: golden-power condition not met,https://www.unicreditgroup.eu/en/press-media/press-releases-price-sensitive/2025/july/press-release0.html
+Banca Generali,Italy,2025-04,Mediobanca,strategic,1,1,medium,0,1,0,bidder shareholders refused authorisation,https://www.mediobanca.com/static/upload_new/com/comunicato-stampa--21-agosto-2025---finale-eng.pdf

@@ -1,0 +1,190 @@
+{
+  "as_of": "2026-12-11",
+  "author": "Mohamad Assaad",
+  "deals": {
+    "DHER.DE": {
+      "headline": "A global delivery champion, built by consolidation, now waiting on competition authorities",
+      "history": "Delivery Hero was founded in Berlin in 2011 by Niklas Östberg and others, and grew mostly by buying local leaders rather than building them: foodpanda in Asia, PedidosYa in Latin America, Woowa Brothers (Baemin) in South Korea and a majority of Glovo in Spain. It listed in Frankfurt in 2017 and entered the DAX in 2020. The group reached enormous scale in orders but struggled for years to turn a profit, and its share price fell far below the levels of the 2021 delivery boom. Its Middle East arm, talabat, was floated in Dubai in December 2024 while Delivery Hero kept control.",
+      "deal": "Uber already owned about a quarter of the company and agreed in July 2026 to buy the rest at €41.50 in cash, 26% above the €33 it proposed in May. Prosus, the largest holder, committed its stake because it had promised the European Commission to cut its Delivery Hero holding when it bought Just Eat Takeaway. Delivery Hero agreed to sell its businesses in 14 markets where it overlaps with Uber Eats to SSW Partners, conditional on the offer closing. The offer has closed with 87.13% of the shares; what is left is regulatory.",
+      "implications": "If it completes, Uber becomes the largest food-delivery group outside China, adds Delivery Hero's quick-commerce operations, and nearly doubles the number of markets where it runs both rides and delivery. For the Gulf, it puts talabat and HungerStation, two of the region's main delivery platforms, under Uber's control, which matters to Gulf regulators and to local rivals such as Careem and Keeta. For shareholders who did not tender, the stake becomes a minority position in a controlled company.",
+      "risks": "Competition review is the whole risk now. Authorities in Europe, the Middle East and Asia have to accept that the 14-market carve-out removes the overlaps, and some may ask for more. Reviews of digital platforms have become slower and more demanding. A long review also means a long wait for a fixed price: the expected close is the second half of 2027.",
+      "view": "The site's model gives about 88% to completion, while the market price implies about 43%. Most of that gap is not doubt about the deal: with only a 7.7% fall to the break price and more than a year to wait, the formula reads the cost of waiting as risk. With the acceptance hurdle already cleared, the spread of about 10% to the close looks like payment for time and for regulatory remedies, not for a coin flip. The view is that this is the most attractive spread on the board for a patient holder, as long as the carve-out satisfies the European Commission.",
+      "outlook": "Watch the European Commission's decision to open, or not open, an in-depth review, and any request for extra divestments in the Gulf. If clearances arrive early in 2027, the spread should narrow sharply. If a phase 2 review opens, the timetable slips towards the end of 2027 and the yearly return falls.",
+      "events": [
+        {"date": "2027-12-31", "precision": "half", "label": "Expected completion (second half of 2027)", "kind": "expected"}
+      ],
+      "sources": [
+        "https://www.technobezz.com/news/uber-secures-delivery-hero-shares",
+        "https://thenextweb.com/news/uber-delivery-hero-agreed-takeover-41-50",
+        "https://www.businessday.co.za/companies/2026-07-16-prosus-finally-sells-delivery-hero-for-nearly-15m-as-uber-swoops-in/"
+      ]
+    },
+    "QIA.DE": {
+      "headline": "Second time lucky? EQT tries where Thermo Fisher failed",
+      "history": "QIAGEN was founded in 1984 at the University of Düsseldorf and is based in Venlo in the Netherlands. It makes the sample-preparation kits and molecular tests that laboratories use to extract and analyse DNA and RNA, a business built on consumables that are bought again and again. Demand surged during the pandemic and then normalised. In 2020 Thermo Fisher's offer failed because only 47% of shares were tendered against a 66.7% threshold, after hedge funds held out for more.",
+      "deal": "After a strategic review that drew interest from several buyout firms, QIAGEN agreed in October 2026 to an all-cash offer of €46.50 per share from EQT, with ADIA and CPPIB as co-investors. That is a 40% premium to the price before reports of interest. The threshold is 50% plus one share, much lower than Thermo Fisher's, and shareholders must also approve post-closing measures at an extraordinary meeting during the offer.",
+      "implications": "A private QIAGEN would leave the DAX and the New York Stock Exchange. Under private-equity ownership, expect cost cutting and possibly acquisitions in diagnostics. The Abu Dhabi Investment Authority's participation fits a wider pattern of Gulf sovereign funds co-investing alongside European buyout firms in health care.",
+      "risks": "The acceptance threshold is the main risk, as 2020 showed, although 50% is far easier to reach than 66.7%. Antitrust risk is modest because EQT does not own a direct competitor, but foreign-investment reviews apply. The timetable is long, to mid-2027.",
+      "view": "The model gives about 86%, the market about 90%, and the spread is under 3% to a mid-2027 close. The lower threshold fixes the main problem of 2020, but the reward for waiting is thin. The view is that the spread is fair to slightly tight: the deal will probably close, but it does not pay much for the time.",
+      "outlook": "The next steps are BaFin's approval of the offer document, the start of the acceptance period, and the extraordinary meeting. If approvals take more than ten months from the announcement, QIAGEN may pay an interim dividend without reducing the price.",
+      "events": [
+        {"date": "2027-08-21", "precision": "day", "label": "Ten months after announcement: interim dividend allowed if approvals are still pending", "kind": "expected"},
+        {"date": "2027-06-30", "precision": "half", "label": "Expected completion (mid-2027)", "kind": "expected"}
+      ],
+      "sources": [
+        "https://www.ariva.de/news/qiagen-and-eqt-private-equity-announce-agreement-on-a-12177215",
+        "https://www.sovereignmagazine.com/article/qiagen-takeover-offer-price-per-share"
+      ]
+    },
+    "ITRK.L": {
+      "headline": "A FTSE 100 testing group goes private with Gulf co-investors",
+      "history": "Intertek traces its roots to 19th-century marine surveying and to testing laboratories of the early electrical industry. It listed in London in 2002 and grew into one of the world's largest testing, inspection and certification groups, checking products, commodities and industrial assets for safety and quality. The business is spread across many countries and customers, with steady demand, which is exactly what buyout firms like to borrow against.",
+      "deal": "EQT made four escalating proposals over about ten weeks before Intertek's board agreed to a final offer of 6,000p in cash in June 2026, a premium of about 59% to the price before the approach. ADIA and Mubadala are co-investors. Shareholders approved the scheme with 98.7% of votes in August 2026.",
+      "implications": "It is one of the largest UK take-privates in years and adds to the debate about London losing listed companies to private capital. Two Abu Dhabi investors taking sizeable stakes shows Gulf money moving from passive holdings to co-control of European industrial businesses.",
+      "risks": "Only regulatory approvals and court sanction remain, and the companies said in November 2026 that most approvals are already in hand. The main risk is a late objection in one jurisdiction; the downside if it failed would be large, about 35%, because the price would fall back towards pre-bid levels.",
+      "view": "The model gives about 96% and the market about 95%. With the vote won and most approvals received, this is close to a sure thing, which is why the spread is under 2%. The view is that the trade is safe but low paying: it suits someone parking money until the first quarter of 2027, not someone looking for return.",
+      "outlook": "Expect court sanction, suspension of trading and delisting in the first quarter of 2027.",
+      "events": [
+        {"date": "2027-03-31", "precision": "quarter", "label": "Expected completion (first quarter of 2027)", "kind": "expected"}
+      ],
+      "sources": [
+        "https://www.investments.halifax.co.uk/research-centre/news-centre/article/?id=36377204&type=rns",
+        "https://www.investegate.co.uk/announcement/rns/intertek-group--itrk/results-of-court-meeting-and-general-meeting/9709222"
+      ]
+    },
+    "VAC.PA": {
+      "headline": "Mubadala Capital buys a restructured French holiday group",
+      "history": "Pierre & Vacances was founded in 1967 by Gérard Brémond with a ski resort in Avoriaz, and grew into a European holiday group that also owns Center Parcs Europe, Adagio aparthotels and Maeva. Heavy debt and the pandemic forced a financial restructuring in 2022 that handed control to creditors. Since then the group has focused on running its resorts profitably rather than owning the buildings.",
+      "deal": "Mubadala Capital, the alternative-asset arm of Abu Dhabi's Mubadala, offered €1.90 per share including a €0.11 distribution, so €1.79 after it is paid, plus a further €0.10 if it can squeeze out the remaining holders and delist the company. Shareholders holding 80.13% have committed to tender, and the board welcomed the offer unanimously. The offer is due to be filed with the French regulator, the AMF, in the first quarter of 2027.",
+      "implications": "It is a clear case of Gulf capital buying a European consumer and leisure platform, with the creditors who took control in 2022 now selling. For Mubadala it adds a large European holiday network at a time when Gulf funds are expanding in hospitality.",
+      "risks": "With 80% committed, acceptance risk is small. The remaining risks are timing, since the AMF filing has not happened yet, and whether Mubadala reaches the squeeze-out threshold that unlocks the extra €0.10.",
+      "view": "The model gives about 92% and the market about 88%. The site counts the €1.90 total but not the €0.10 bonus, which is a free option if the squeeze-out succeeds. The view is that the deal is very likely to happen, the timetable is the weak point, and the squeeze-out bonus is the reason to hold rather than the base spread.",
+      "outlook": "Watch for the AMF filing in the first quarter of 2027, then the offer period and the squeeze-out result.",
+      "events": [
+        {"date": "2027-03-31", "precision": "quarter", "label": "Offer filing with the AMF expected (first quarter of 2027)", "kind": "expected"}
+      ],
+      "sources": [
+        "https://www.groupepvcp.com/app/uploads/2026/07/pr-toa-200726-en-1.pdf",
+        "https://www.abcbourse.com/marches/pierre-et-vacances-signe-un-accord-de-rapprochement-avec-mubadala-capital-en-vue_699909"
+      ]
+    },
+    "SGRO.L": {
+      "headline": "The world's largest logistics landlord buys the UK's largest",
+      "history": "SEGRO began in 1920 as Slough Estates, built around one of the first industrial estates in Britain, and took its current name in 2007. It became a real estate investment trust focused on warehouses and urban logistics in the UK and continental Europe, and built a large data-centre cluster around Slough as cloud computing grew. Its shares had lagged for years as higher interest rates weighed on property values.",
+      "deal": "Prologis made its first approach in June 2026, was rejected, and returned with improved proposals until SEGRO agreed in August. Shareholders receive 0.092 new Prologis shares per SEGRO share by default, with a capped partial cash alternative, and keep a final dividend of up to 22.56p. SEGRO's shareholders approved the scheme in September 2026 with 98% at the court meeting.",
+      "implications": "SEGRO shareholders become owners of about 9 to 10% of a global logistics landlord and swap sterling exposure for dollar exposure. For the sector, it removes the UK's largest listed warehouse owner and concentrates European logistics property in one American group. Prologis will add a secondary listing in London.",
+      "risks": "European Commission and UK competition clearance, Italian and UK investment approvals, and the London listing are still needed. Because the price is mostly in Prologis shares, the value moves with Prologis's share price and with the pound against the dollar.",
+      "view": "SEGRO trades slightly above the value of the offer, so there is no spread to earn on today's terms. A merger arbitrageur would only play it by buying SEGRO and short-selling Prologis, and today that hedge locks in a small loss before dividends. The view is that the price reflects the dividends SEGRO holders keep and some hope of a better outcome, and that there is no arbitrage to take here.",
+      "outlook": "Watch for the competition decisions in early 2027 and the dividend meeting, which SEGRO expects to hold by March 2027.",
+      "events": [
+        {"date": "2027-03-31", "precision": "month", "label": "SEGRO meeting to declare the 2026 final dividend (by March 2027)", "kind": "expected"},
+        {"date": "2027-06-30", "precision": "half", "label": "Expected completion (first half of 2027)", "kind": "expected"}
+      ],
+      "sources": [
+        "https://ir.prologis.com/news-events/press-releases/detail/1049/prologis-announces-recommended-acquisition-of-segro-plc",
+        "https://www.stephensonharwood.com/insights/prologis-segro-recommended-deal-announced-what-businesses-should-be-doing-now/"
+      ]
+    },
+    "MCG.L": {
+      "headline": "The Cosmen family buys back the group that bought them",
+      "history": "Mobico is the former National Express, the UK coach and bus operator privatised in the late 1980s. In 2005 it bought ALSA, the Spanish bus company of the Cosmen family, which became its most profitable division, and the family became its largest shareholder. Renamed Mobico in 2023, the group struggled with debt and losses in North America and sold its US school-bus business in 2025 and agreed to sell its UK bus operations in 2026.",
+      "deal": "Autobuses de León, owned by the Cosmen family's CMC Group and an Asterion infrastructure fund, first proposed 38p in August 2026 and agreed 46p in cash in October, a 55% premium. The equity is worth about £308 million but the enterprise value, including debt, is about £2.3 billion, which shows how much of the company belongs to lenders.",
+      "implications": "It reverses the 2005 deal: the family that sold ALSA ends up owning the whole group. Some head-office functions may move to Spain. For shareholders, it ends years of losses at a modest absolute price.",
+      "risks": "The vote. CMC's 26% cannot vote at the court meeting, so independent shareholders decide, and some may think 46p is too low after a strong rise in the shares. Antitrust and regulatory approvals are also needed. If it failed, the fall would be large, about a third, given the debt.",
+      "view": "The model gives about 92% and the market about 93%, with a spread under 3%. The board's recommendation and the lack of a rival bid make approval likely, but this is the one deal on the board with a shareholder vote still to come. The view is that the spread is fair but the downside is heavy for the return, so the vote result on 17 December is the moment to reassess.",
+      "outlook": "If the vote passes on 17 December 2026, the remaining steps are regulatory approvals and court sanction, with completion expected in the first half of 2027.",
+      "events": [
+        {"date": "2026-12-17", "precision": "day", "label": "Court meeting and general meeting on the scheme", "kind": "confirmed"},
+        {"date": "2027-06-30", "precision": "half", "label": "Expected completion (first half of 2027)", "kind": "expected"}
+      ],
+      "sources": [
+        "https://www.ajbell.co.uk/news/articles/mobico-agrees-spanish-takeover-offer-backed-largest-shareholder",
+        "https://kalkine.co.uk/news/travel/why-is-mobico-lsemcg-in-focus-after-agreeing-a-cash-takeover"
+      ]
+    },
+    "SAX.DE": {
+      "headline": "Infrastructure investors buy German street advertising",
+      "history": "Ströer was founded in Cologne in 1990 by Udo Müller and Heiner Ströer and listed in 2010. It runs advertising panels and digital screens in German cities, many under long-term contracts with municipalities, and built a large online business on top. The founders kept a large stake, which made any takeover depend on their agreement.",
+      "deal": "After earlier attempts collapsed, including one in which Blackstone pulled out, I Squared Capital and InfraVia announced a cash offer of €44.75 per share on 9 December 2026, a 39% premium to the price in April 2026 before the interest became public. The founders, with about 44%, have committed their shares. The offer needs 65% acceptance.",
+      "implications": "Infrastructure funds treat the city screen network like a toll road: long concessions and steady income. The buyers plan more digital screens and automated ad sales. It continues a run of German take-privates by financial investors.",
+      "risks": "Reaching 65% needs about 21 more percentage points from other shareholders. Merger control and the long concession contracts with cities could raise questions. The offer document is not yet published.",
+      "view": "The model gives about 86% and the market about 93%, with a spread under 2%. The market is more relaxed than the model because the founders' 44% makes the threshold reachable. The view is that the deal probably succeeds, but a spread this thin pays little for a German tender offer that still has to win acceptances.",
+      "outlook": "Next: publication of the offer document after BaFin's review, then the acceptance period and the acceptance level.",
+      "events": [],
+      "sources": [
+        "https://www.boersen-zeitung.de/unternehmen-branchen/finanzinvestor-i-squared-greift-nach-stroeer",
+        "https://goldesel.de/aktien/news/stroeer-se-aktie-ubernahmeangebot-setzt-4475-euro-je-aktie-an"
+      ]
+    },
+    "PRIC-B.ST": {
+      "headline": "Consolidation in electronic shelf labels",
+      "history": "Pricer is a Swedish maker of electronic shelf labels, the small digital price tags that let supermarkets change prices across a store instantly. It competes with VusionGroup of France, its much larger rival, and with Asian makers. Pricer had to raise capital in 2023 and has since improved its margins.",
+      "deal": "VusionGroup offered SEK 6.00 in cash per share in November 2026 for both share classes, recommended by Pricer's board. The largest shareholder, holding 14.15%, has accepted irrevocably. The offer needs more than 90% acceptance, the level that allows Vusion to buy out the rest.",
+      "implications": "Two of the main suppliers in a fast-growing niche would combine, giving Vusion more scale against Asian competitors and more bargaining power with retailers.",
+      "risks": "The 90% threshold is demanding, although Vusion could choose to waive it. Merger control is the bigger question, because the deal joins two direct competitors; I mark its regulatory risk as medium. The acceptance period ends around 5 January 2027.",
+      "view": "The model gives about 76% because the acceptance hurdle is outstanding, while the market prices about 91%. The view is that the market is too relaxed: a 90% threshold plus a competition review between direct rivals deserves more than a 2% spread, unless Vusion signals it will waive the threshold.",
+      "outlook": "The acceptance result in early January 2027 is the key moment. Settlement could begin about 12 January if conditions are met, otherwise the period is likely to be extended for merger control.",
+      "events": [
+        {"date": "2027-01-05", "precision": "day", "label": "Acceptance period ends (about 5 January)", "kind": "confirmed"},
+        {"date": "2027-01-12", "precision": "day", "label": "Settlement begins if conditions are met (about 12 January)", "kind": "expected"}
+      ],
+      "sources": [
+        "https://www.inderes.dk/en/releases/pricer-statement-by-the-board-of-directors-of-pricer-in-relation-to-the-public-offer-from-vusion",
+        "https://www.ideal-investisseur.fr/en/stock-news/vusion-launches-a-sek-980-million-offer-for-pricer/29466.html"
+      ]
+    },
+    "1SN.L": {
+      "headline": "A tin producer buys the developer it already partly owns",
+      "history": "First Tin is a London-listed developer of tin projects: Taronga in New South Wales and Tellerhäuser in Saxony, Germany. Tin is used in solder for electronics and has had tight supply. Metals X, an Australian producer with a stake in the Renison tin mine in Tasmania, became First Tin's largest shareholder in 2024 and placed two directors on its board.",
+      "deal": "Metals X proposed 15p in October 2026, faced opposition from a shareholder who called it opportunistic, and raised the price to 16.5p in cash, a 43% premium. First Tin will hand its German assets to shareholders separately without reducing the price. Metals X already holds 29.95% and has irrevocable acceptances over a further 20.16%.",
+      "implications": "Metals X gains a second tin project close to its existing know-how, and First Tin's holders get cash plus continued exposure to the German project. It shows how small miners with funding problems end up absorbed by producers.",
+      "risks": "With about half of the shares secured, acceptance risk is low. The main risk is the price of tin falling before completion, and the bidder's ability to pay; Metals X says it will use its own cash.",
+      "view": "The model gives about 92% and the market about 87%, with a spread near 4% to a first-quarter close, the best yearly return on the board after Delivery Hero. The view is that the spread is generous for a deal with half the shares locked, partly because the stock is small and hard to trade. The German distribution is an extra that the site does not count.",
+      "outlook": "Metals X expects the offer to become unconditional in the first quarter of 2027, followed by delisting.",
+      "events": [
+        {"date": "2027-03-31", "precision": "quarter", "label": "Offer expected to become unconditional (first quarter of 2027)", "kind": "expected"}
+      ],
+      "sources": [
+        "https://www.ajbell.co.uk/news/articles/first-tin-accepts-takeover-offer-largest-shareholder-metals-x",
+        "https://dealroom.co/news/174564-metals-x-seals-89-4m-cash-takeover-of-first-tin-at-43-premium/"
+      ]
+    },
+    "MRO.L": {
+      "headline": "The buyer becomes the bought: private equity eyes GKN Aerospace's owner",
+      "history": "Melrose was founded in 2003 by Christopher Miller, David Roper and Simon Peckham on a simple idea: buy underperforming engineering companies, improve them, and sell. Its largest deal was the hostile £8 billion takeover of GKN in 2018. It later demerged GKN's automotive and powder-metallurgy businesses as Dowlais in 2023 and is now essentially GKN Aerospace, a supplier of aircraft engine parts and structures.",
+      "deal": "Advent International and Bain Capital proposed 700p in cash plus a final dividend of up to 5.4p, about £8.8 billion, after several earlier proposals. Melrose's board said it would be minded to recommend a firm offer at that level. The consortium must announce a firm offer or walk away by 6 January 2027.",
+      "implications": "A company built on buying others would itself be taken private. GKN Aerospace is a defence and civil aerospace supplier, so the UK government would review the deal under national-security rules, as it did for Melrose's own purchase of GKN.",
+      "risks": "This is not yet a firm offer: due diligence or financing could change the price or end the talks. After that, national-security review and the scheme vote are needed. The model therefore scales the probability down for a possible offer.",
+      "view": "The model gives about 61% and the market about 83%. The market is pricing a firm offer as likely, helped by the board's support. The view is that a 4.6% spread is thin for a deal that is not yet firm and will face a defence-sector review: the 6 January deadline decides whether this becomes a real arbitrage.",
+      "outlook": "If a firm offer comes by 6 January 2027, expect a scheme vote in the spring and national-security review, with completion likely in the second half of 2027.",
+      "events": [
+        {"date": "2027-01-06", "precision": "day", "label": "Deadline for Advent and Bain to make a firm offer or walk away", "kind": "confirmed"}
+      ],
+      "sources": [
+        "https://www.ajbell.co.uk/news/articles/melrose-industries-shares-leap-receives-gbp88-billion-takeover-bid",
+        "https://finimize.com/content/melrose-jumped-after-a-private-equity-takeover-approach"
+      ]
+    }
+  },
+  "market_events": [
+    {"date": "2027-02-04", "label": "Bank of England rate decision and Monetary Policy Report", "kind": "confirmed", "why": "UK rates set the cost of waiting in the UK deals (Intertek, Mobico, First Tin, Melrose).", "source": "https://www.bankofengland.co.uk/news/2026/september/monetary-policy-committee-dates-for-2027"},
+    {"date": "2027-03-18", "label": "Bank of England rate decision", "kind": "confirmed", "why": "Same reason.", "source": "https://www.bankofengland.co.uk/news/2026/september/monetary-policy-committee-dates-for-2027"},
+    {"date": "2027-04-29", "label": "ECB monetary policy decision", "kind": "confirmed", "why": "Euro rates set the cost of waiting in QIAGEN, Ströer, Pierre et Vacances and Delivery Hero.", "source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"}
+  ],
+  "writeup": {
+    "ticker": "DHER.DE",
+    "title": "Uber and Delivery Hero: why a 10% spread on a deal that is 87% done",
+    "date": "2026-12-11",
+    "sections": [
+      {"h": "Summary", "p": ["Uber has already won the shareholder vote for Delivery Hero: 87% of the shares were tendered at €41.50. The stock still trades about 10% below that price. This write-up argues that most of the gap pays for time and for competition remedies, not for a serious chance that the deal fails, and that it is the most attractive spread on the board for a patient holder."]},
+      {"h": "The company", "p": ["Delivery Hero grew from a Berlin start-up in 2011 into a food and grocery delivery group present in dozens of countries, by buying local leaders: foodpanda, PedidosYa, Baemin in South Korea, Glovo in Spain, and talabat in the Middle East, which it floated in Dubai in 2024. It reached very large order volumes but spent years losing money, and its shares fell far from their 2021 peak. That fall is what made it affordable for Uber."]},
+      {"h": "The deal", "p": ["Uber, already the largest shareholder with about a quarter of the company, agreed in July 2026 to pay €41.50 in cash per share, 26% above its May proposal. Prosus committed its stake to meet a promise it made to the European Commission. To pre-empt competition objections, Delivery Hero agreed to sell its businesses in the 14 markets where it overlaps with Uber Eats to SSW Partners. The acceptance period closed in November with 87.13% of the shares. Only regulatory clearances remain, and the companies expect completion in the second half of 2027."]},
+      {"h": "Reading the spread", "p": ["At €37.64 the shares are 10.3% below the offer. The site's break price, where the shares would trade if the deal failed, is about €34.7, only 7.7% lower, because the market has risen since the undisturbed date. With a small downside, the standard formula (price minus break, over offer minus break) gives a completion chance of only 43%.", "That figure is misleading here. The formula has no time in it. A year of waiting at euro interest rates is worth a few percent on its own, and investors also want paying for the chance of costly remedies and for tying up capital in one large position. Once time is allowed for, the price is consistent with a high completion chance, close to the 88% the fitted model gives for a cash offer with no outstanding acceptance hurdle."]},
+      {"h": "What has to happen", "p": ["Competition authorities in Europe and in the other markets where both companies operate must accept the carve-out. The European Commission's choice between clearing the deal in a first phase or opening an in-depth review is the key event. Gulf regulators matter too, because talabat and HungerStation are leading platforms in their markets."]},
+      {"h": "Risks", "p": ["An in-depth European review would push completion towards the end of 2027 and cut the yearly return. A regulator could demand further divestments, for example in the Gulf, which Uber might resist. A full prohibition is unlikely given the carve-out, but it would send the shares back towards the break price, a loss of about 8%, smaller than in most deals on the board."]},
+      {"h": "The Gulf angle", "p": ["Through talabat, the deal hands control of one of the Gulf's largest delivery platforms to a US group. It is the reverse of the usual pattern on this site, where Gulf capital buys European assets: here a European-held Gulf business changes owner, and regional competition authorities will have their say."]},
+      {"h": "View", "p": ["With the acceptance hurdle already cleared and a modest downside, a 10% spread to a second-half 2027 close is the best risk-reward on the board. The view would change if the European Commission opens an in-depth review or asks for remedies beyond the agreed carve-out. This is an analysis for a student project, not investment advice."]},
+      {"h": "What to watch", "p": ["The European Commission's phase 1 decision; any statements from Gulf competition authorities about talabat and HungerStation; and the share price's reaction to each clearance."]}
+    ]
+  }
+}

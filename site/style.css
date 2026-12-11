@@ -281,3 +281,54 @@ label.pick input { accent-color: var(--s1); width: 16px; height: 16px; }
   .whatif .kv b { font-size: 19px; }
   .scrubber { padding: 10px 16px; }
 }
+
+/* status, analysis, events, model */
+.checked { border-left: 3px solid var(--s1); background: var(--ground); border-radius: 0 var(--r) var(--r) 0; padding: 8px 12px; margin: 14px 0 4px; }
+.checked b { font: 650 13.5px var(--head); display: block; }
+.checked p { margin: 2px 0 0; font-size: 14.5px; }
+.more.inline { margin: 12px 0 0; }
+.analysis .deck { font: 500 18px/1.4 var(--serif); margin: 8px 0 0; color: var(--ink); }
+.analysis h4 { margin-top: 22px; }
+.analysis p { margin: 0 0 8px; line-height: 1.6; }
+.analysis .view { border: 1px solid var(--ink); border-radius: 8px; padding: 2px 14px 6px; margin-top: 22px; background: var(--ground); }
+.analysis .view h4 { margin-top: 12px; }
+.evlist, .srcs { margin: 6px 0 0; padding-left: 18px; font-size: 14.5px; }
+.evlist li, .srcs li { margin: 4px 0; }
+.evlist small { color: var(--muted); }
+.feature { all: unset; box-sizing: border-box; display: block; cursor: pointer; margin-top: 28px; padding: 20px 22px; background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--s1); border-radius: 10px; transition: border-color 150ms var(--ease-out), transform 120ms var(--ease-out); }
+.feature:hover { border-color: var(--ink); border-left-color: var(--s1); }
+.feature:active { transform: scale(.995); }
+.feature:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.feature small { color: var(--muted); font-size: 13px; display: block; }
+.feature b { display: block; font: 600 22px/1.25 var(--serif); margin: 4px 0 6px; max-width: 40em; }
+.feature span { display: block; color: var(--muted); max-width: 70ch; font-size: 15px; }
+.agrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 14px; }
+.acard { all: unset; box-sizing: border-box; cursor: pointer; padding: 14px 16px; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; display: flex; flex-direction: column; gap: 6px; transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out); }
+.acard:hover { border-color: var(--ink); }
+.acard:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.acard b { font: 650 16px/1.3 var(--head); }
+.acard span { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.hl-on .acard.hl, .hl-on .feature.hl { border-color: var(--s1); }
+.timeline { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1.5px solid var(--ink); }
+.timeline li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.timeline time { font: 650 15px var(--head); padding-top: 4px; }
+.timeline li > div { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.timeline .evt { font-size: 15px; }
+.timeline small { flex-basis: 100%; color: var(--muted); font-size: 13.5px; }
+.timeline .kind { font-size: 12px; font-weight: 600; border-radius: 4px; padding: 2px 7px; margin-top: 4px; white-space: nowrap; }
+.timeline li.confirmed .kind { border: 1px solid var(--ink); }
+.timeline li.expected .kind { color: var(--muted); border: 1px dashed var(--faint); }
+.deal-chip.macro { cursor: default; color: var(--muted); }
+.hl-on .timeline li.hl { background: color-mix(in srgb, var(--s1) 7%, transparent); }
+.coef td:first-child { white-space: normal; }
+svg .cal { fill: color-mix(in srgb, var(--s1) 35%, var(--panel)); stroke: var(--s1); stroke-width: 1.5; }
+.limits { max-width: 80ch; margin-top: 28px; }
+details.sample { margin-top: 18px; }
+details.sample summary { cursor: pointer; font: 600 15px var(--body); padding: 10px 0; }
+details.sample summary:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+details.sample tr.failed td { color: var(--down); }
+details.sample td { font-size: 13.5px; padding: 6px 10px 6px 0; }
+@media (max-width: 640px) {
+  .timeline li { grid-template-columns: 1fr; gap: 4px; }
+  .timeline .kind { justify-self: start; }
+}
