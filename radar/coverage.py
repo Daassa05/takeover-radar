@@ -70,7 +70,8 @@ def eodhd(ticker: str, key: str) -> pd.DataFrame | None:
         rows = json.loads(raw)
     except ValueError:
         return None
-    if not isinstance(rows, list) or not rows:
+    if not isinstance(rows, list) or not rows or not isinstance(rows[0], dict) or "date" not in rows[0]:
+        print(f"    eodhd answered: {str(rows)[:200]}")       # show what came back instead of prices
         return None
     df = pd.DataFrame(rows)
     df["Date"] = pd.to_datetime(df["date"])
@@ -92,11 +93,19 @@ def main() -> dict:
     for _, d in deals.iterrows():
         row = {"target": d["target"], "ticker": d["ticker"], "announced": d["announced"].strftime("%Y-%m-%d")}
         print(f"{d['target']} ({d['ticker']})")
-        s = stooq(d["ticker"])
+        try:
+            s = stooq(d["ticker"])
+        except Exception as exc:                  # one bad answer must not stop the whole check
+            print(f"    stooq error: {exc}")
+            s = None
         row["stooq_days_before_bid"] = pre_bid_days(s, d["announced"])
         row["stooq_first"] = s["Date"].min().strftime("%Y-%m-%d") if s is not None else None
         if key and eodhd_calls < limit and _map(d["ticker"], EODHD_SUFFIX):
-            e = eodhd(d["ticker"], key)
+            try:
+                e = eodhd(d["ticker"], key)
+            except Exception as exc:
+                print(f"    eodhd error: {exc}")
+                e = None
             eodhd_calls += 1
             row["eodhd_days_before_bid"] = pre_bid_days(e, d["announced"])
             row["eodhd_first"] = e["Date"].min().strftime("%Y-%m-%d") if e is not None else None
