@@ -332,3 +332,14 @@ details.sample td { font-size: 13.5px; padding: 6px 10px 6px 0; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; }
   .timeline .kind { justify-self: start; }
 }
+.lead .intro { margin-top: 22px; max-width: 46em; border-left: 3px solid var(--s1); padding-left: 16px; }
+.lead .intro p { font-size: 16px; line-height: 1.6; margin: 0 0 10px; color: var(--on-shell-muted); }
+.lead .intro p b { color: var(--on-shell); font-weight: 650; }
+.lead .intro a { color: var(--s1); font-weight: 600; }
+@media (min-width: 1100px) {
+  .lead { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 56px; align-items: start; }
+  .lead h1 { grid-column: 1; grid-row: 1; }
+  .lead > p { grid-column: 1; }
+  .lead .intro { grid-column: 2; grid-row: 1 / span 3; margin-top: 6px; }
+  .lead .intro p { font-size: 15px; }
+}
