@@ -21,7 +21,9 @@ def test_parse_reads_headline_outlet_and_date():
     items = news.parse_feed(FEED)
     assert items[0] == {"t": "Qiagen gets EU antitrust approval for EQT takeover", "src": "reuters.com",
                         "url": "https://news.example/a", "d": "2026-12-09"}
-    assert news.parse_feed("not json") == []
+    import pytest
+    with pytest.raises(ValueError):                 # a busy note must not look like "no news"
+        news.parse_feed("not json")
 
 
 def test_pick_keeps_only_recent_deal_headlines_once():
@@ -44,3 +46,25 @@ def test_build_survives_a_failed_feed():
     assert out["week"][0]["ticker"] == "QIA.DE"
     live = set(deals.loc[deals["status"].isin(arb.LIVE), "ticker"])
     assert set(out["deals"]) == live
+
+
+def test_fetch_retries_then_succeeds(monkeypatch):
+    import urllib.error
+    calls = {"n": 0}
+    def fake_get(url, timeout=30):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise urllib.error.HTTPError(url, 429, "Too Many Requests", None, None)
+        if calls["n"] == 2:
+            return "Please limit requests to one every 5 seconds"
+        return '{"articles": []}'
+    monkeypatch.setattr(news, "_get", fake_get)
+    assert news.fetch("http://x", waits=(0, 0, 0), sleep=lambda s: None) == '{"articles": []}'
+    assert calls["n"] == 3
+
+
+def test_busy_note_is_a_failure():
+    import pytest
+    with pytest.raises(ValueError):
+        news.parse_feed("Please limit requests to one every 5 seconds")
+    assert news.parse_feed("") == []

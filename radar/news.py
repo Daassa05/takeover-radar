@@ -24,7 +24,8 @@ log = logging.getLogger("radar.news")
 OUT = data.ROOT / "site" / "data" / "news.json"
 FEED = ("https://api.gdeltproject.org/api/v2/doc/doc?query={q}&mode=ArtList&format=json"
         "&maxrecords=75&timespan=6months&sort=DateDesc")
-PAUSE = 6          # GDELT asks for at most one request every five seconds
+PAUSE = 8          # GDELT asks for at most one request every five seconds
+RETRY_WAITS = (20, 45, 90)   # GitHub runners share addresses, so GDELT often answers "too many requests" at first
 KEEP_DAYS = 180
 PER_DEAL = 8
 
@@ -70,10 +71,14 @@ def relevant(title: str, row) -> bool:
 
 def parse_feed(text: str) -> list[dict]:
     """GDELT ArtList JSON as {t, src, url, d}. The outlet is the article's web domain."""
+    text = text.strip()
+    if not text:
+        return []                                 # GDELT sends an empty body when nothing matches
     try:
         arts = json.loads(text).get("articles", [])
     except (ValueError, AttributeError):
-        return []
+        # GDELT answers a busy period with a plain-text note instead of JSON: a failure, not "no news".
+        raise ValueError("not a GDELT JSON reply: " + text[:80])
     out = []
     for a in arts:
         title, url, seen = (a.get("title") or "").strip(), (a.get("url") or "").strip(), a.get("seendate") or ""
@@ -99,10 +104,27 @@ def pick(items: list[dict], row, today: datetime) -> list[dict]:
     return keep[:PER_DEAL]
 
 
-def fetch(url: str, timeout: int = 30) -> str:
+def _get(url: str, timeout: int = 30) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (takeover-radar; +https://github.com/Daassa05/takeover-radar)"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "replace")
+
+
+def fetch(url: str, timeout: int = 30, waits=RETRY_WAITS, sleep=time.sleep) -> str:
+    """Fetch with patient retries: wait and try again on 'too many requests', a server error or a
+    plain-text busy note."""
+    for attempt in range(len(waits) + 1):
+        try:
+            text = _get(url, timeout)
+            parse_feed(text)                      # raises on a busy note
+            return text
+        except Exception as e:
+            code = getattr(e, "code", None)
+            retry = code in (429, 500, 502, 503, 504) or code is None
+            if attempt == len(waits) or not retry:
+                raise
+            log.info("GDELT busy (%s), waiting %ds", code or e, waits[attempt])
+            sleep(waits[attempt])
 
 
 def build(deals, fetcher=fetch, today: datetime | None = None, previous: dict | None = None) -> dict:

@@ -28,13 +28,11 @@ jobs:
       - run: python -m pytest -q
       - name: Download data and run the models
         run: python -m radar.run --refresh
-      - name: Refresh deal headlines
-        run: python -m radar.news || echo "News refresh failed; keeping the last headlines"
       - name: Keep the results in the repository
         run: |
           git config user.name "radar-bot"
           git config user.email "radar-bot@users.noreply.github.com"
-          git add site/data/radar.json site/data/news.json
+          git add site/data/radar.json
           git commit -m "Weekly data update" || echo "No changes"
           git pull --rebase -X theirs origin main || true
           git push || echo "Push skipped"
