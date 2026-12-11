@@ -90,7 +90,8 @@ def test_full_run_writes_strict_json(fake_cache):
         assert d["spread"] == pytest.approx(1 / 0.96 - 1, abs=1e-5)
         assert 0 <= d["implied_prob"] <= 1
     book = back["arb"]["book"]
-    assert abs(sum(w["weight"] for w in book["weights"]) - 1) < 1e-9
+    assert abs(sum(w["weight"] for w in book["weights"]) + book["cash"] - 1) < 1e-9
+    assert all(w["weight"] <= book["cap"] + 1e-9 for w in book["weights"])
     assert 0 <= book["p_loss"] <= 1
     assert sum(book["hist"]["counts"]) == book["n"]
     assert back["arb"]["reaction"]["n"] >= 8
