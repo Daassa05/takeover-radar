@@ -1,0 +1,47 @@
+name: Daily headlines
+
+on:
+  schedule:
+    - cron: "43 6 * * *"        # every day at 06:43 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Fetch headlines for each pending deal
+        run: python -m radar.news
+      - name: Keep the headlines in the repository
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add site/data/news.json
+          git commit -m "Daily headlines" || echo "No changes"
+          git pull --rebase -X theirs origin main || true
+          git push || echo "Push skipped"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

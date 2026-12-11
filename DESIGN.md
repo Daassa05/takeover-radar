@@ -1,56 +1,52 @@
 # Takeover Radar design system
 
-The site is a working tool first: a merger-arbitrage monitor that a recruiter or analyst can read in one screen. One drawing carries the whole page, the **deal rail**.
+The site is a working tool first: a merger-arbitrage monitor that a recruiter or analyst can read in one screen and then play with. One drawing carries the whole page, the **deal rail**. The look is a markets page printed on warm paper: serif headlines, sober sans-serif numbers, two data colours.
 
 ## The deal rail
 
 Each pending deal is a horizontal line from the **break price** to the **offer**:
 
-- Hollow grey ring: the break price, where the shares would probably trade if the deal failed. Grey because it is a model, not a market price.
+- Thin claret ring: the break price, where the shares would probably trade if the deal failed. Thin so that it never outweighs the price.
 - Solid blue dot: today's price.
 - Blue segment from the dot to the offer: the spread still to be earned.
-- Dark vertical tick: the offer.
+- Ink vertical tick: the offer.
 
-The odds chart reuses the same marks: one row per deal, a blue dot for the chance priced in by the market and a grey ring for the risk model, sorted by the gap.
-
-The same drawing is used on the deal board (all rails share one scale, so they can be compared), in each deal's detail panel (larger, with labels) and in the favicon. On first load the rails draw once from the break price to the offer, staggered by row; under reduced motion they appear complete.
+The odds chart reuses the marks: one row per deal, a blue dot for the chance priced in by the market and a grey ring for the risk model, sorted by the gap. The same rail appears on the board (one shared scale), in the deal panel (larger, labelled, and redrawn live by the what-if sliders) and in the favicon. On first load the rails draw once; under reduced motion they appear complete.
 
 ## Colour
 
-| Role | Light | Dark |
-|---|---|---|
-| Shell (masthead, opening band, footer): the bottle green of share-certificate ink | `#0f3b2e` | `#0c2a21` |
-| Text on shell | `#eef5f0`, muted `#b4cbbf` | `#e6f0ea`, muted `#9fb8ab` |
-| Ground | `#eef2ef` | `#101714` |
-| Panel (tables, drawer) | `#ffffff` | `#17201c` |
-| Ink / muted / faint | `#13201a` / `#52625a` / `#87958e` | `#e5ece8` / `#a2b1a9` / `#74837b` |
-| Rule / tint | `#d6ded8` / `#e4ece6` | `#2a3631` / `#1e2a25` |
-| Data: market price | `#257de0` | `#338ced` |
-| Data: Gulf capital | `#f47230` | `#e76624` |
-| Data: modelled values, losses | `#7c8a83` | `#8d9b94` |
+| Role | Value |
+|---|---|
+| Paper (ground, masthead, footer) | `#f4efe6` |
+| Panel (board, drawer) | `#faf7f1` |
+| Tint / rule | `#efe8dc` / `#ddd4c6` |
+| Ink / muted / faint | `#1d1a17` / `#5f5850` / `#a39a8c` |
+| Data: market (price, spread travelled, gains) | `#1f5fa8` |
+| Data: downside (break price, losses, negative returns) | `#a3243f` |
+| Model values (risk-model ring) | `#8a8174` |
 
-The two data colours pass the colour-blindness check (worst adjacent ΔE 26.6). Orange always means Gulf capital, so losses use grey, never orange.
+The blue and claret pair passed the palette validator on the paper ground (colour-blind separation and contrast). The paper is deliberately not the salmon used by the Financial Times. Gulf capital is not a colour: it is an outlined ink tag ("Gulf") on the board and in the panel, and a bold name in the odds chart.
+
+There is one surface: no coloured band behind the headline. Depth comes from a faint warm shadow under the board only.
 
 ## Type
 
-- Headings and key figures: **Schibsted Grotesk** (variable, self-hosted, OFL).
-- Body and tables: **Public Sans** (variable, self-hosted, OFL).
-- All numbers use tabular figures.
-- Scale: h1 clamp(34px, 4.2vw, 56px), section h2 clamp(28px, 3vw, 38px), figure titles 17px, body 16px, table 15px, notes 14px.
+- Headlines and section titles: Source Serif 4 (variable, optical sizes), weight 600.
+- Interface, labels and numbers: Schibsted Grotesk for headings inside panels and figures, Public Sans for body and tables, tabular figures everywhere.
+- All three are self-hosted under SIL OFL, with their licences in `site/fonts`.
+
+## Interaction
+
+Every interactive part answers a question a reader actually has:
+
+- **Time scrubber** above the board: drag back through the last six months, or press Replay, and the rails rebuild from each deal's daily history (`px`, `fb`, `o`). Deals not yet announced on that date are listed under the table.
+- **What-if sliders** in each deal panel: your own completion chance and break price; the panel shows expected return to the close, per year, half-Kelly size and the break-even chance.
+- **Book builder** in the simulation section: tick deals in or out and a 6,000-path Monte Carlo (one-factor Gaussian copula, the same model as the Python run, seeded so it is repeatable) reruns in the browser.
+- **Linked highlight**: pointing at or focusing a deal lights it up on the board, the odds chart, the book and the reaction table at once.
+- **News**: each panel lists recent deal headlines (headline, outlet, date, link only) and marks their dates on the spread chart; a "This week in the deals" strip sits under the board. Source: the GDELT Project, credited in the footer.
+
+Motion is reserved for the first draw of the rails, the drawer, and Replay. Everything respects `prefers-reduced-motion`.
 
 ## Layout
 
-- Max width 1240px, 32px side padding (18px on phones).
-- The opening is a green band with the headline in one sentence; the deal board overlaps the band's lower edge, so the instrument is in the first screen.
-- Sections: 104px above each heading. Figures sit directly on the ground under a 1.5px ink rule; only tables and the drawer get a white panel.
-- No stat tiles, no card grids, no eyebrow labels, no section numbers.
-
-## Motion
-
-- Easing: `cubic-bezier(0.23, 1, 0.32, 1)` for interface feedback, `cubic-bezier(0.32, 0.72, 0, 1)` for the drawer.
-- Row hover 120ms, buttons press to 0.97 scale, drawer 380ms, rails draw once in 700ms.
-- Everything rests under `prefers-reduced-motion`.
-
-## Sources
-
-Built with the guidance of five design skills: Impeccable (Operate-mode rules, craft floor), UI/UX Pro Max (accessibility and interaction checklist), Vercel Web Interface Guidelines (final audit), Emil Kowalski's design engineering (easing and timing) and Taste Skill (anti-template rules).
+Masthead, then the headline and a one-line byline, then the board, then the week strip, odds, simulation, reactions, screener, investors and method. Sections are 7/5 two-column grids above 960px and stack below it. On phones the board keeps the deal, the rail and the yearly return; the sliders stack under their labels.

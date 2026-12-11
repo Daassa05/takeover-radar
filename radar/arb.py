@@ -223,9 +223,13 @@ def spread_history(row, stock, market, acq, fx, b, offer_now, max_points=160) ->
             continue
         fb = (fallback_price(row["undisturbed_price"], m_then, _at(market, d), b)
               if m_then and market is not None else row["undisturbed_price"])
-        rows.append({"d": d.strftime("%Y-%m-%d"), "spread": o / p - 1.0, "p": implied_probability(p, o, fb)})
+        rows.append({"d": d.strftime("%Y-%m-%d"), "spread": o / p - 1.0, "p": implied_probability(p, o, fb),
+                     "px": float(p), "fb": float(fb), "o": float(o)})
     step = max(1, len(rows) // max_points)
-    return rows[::step] if rows else rows
+    out = rows[::step]
+    if rows and out[-1] is not rows[-1]:
+        out.append(rows[-1])                      # the latest day is always kept
+    return out
 
 
 # ---------------------------------------------------------------------------- the book
