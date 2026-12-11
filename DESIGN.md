@@ -43,7 +43,7 @@ Every interactive part answers a question a reader actually has:
 - **What-if sliders** in each deal panel: your own completion chance and break price; the panel shows expected return to the close, per year, half-Kelly size and the break-even chance.
 - **Book builder** in the simulation section: tick deals in or out and a 6,000-path Monte Carlo (one-factor Gaussian copula, the same model as the Python run, seeded so it is repeatable) reruns in the browser.
 - **Linked highlight**: pointing at or focusing a deal lights it up on the board, the odds chart, the book and the reaction table at once.
-- **News**: each panel lists recent deal headlines (headline, outlet, date, link only) and marks their dates on the spread chart; a "This week in the deals" strip sits under the board. Source: the GDELT Project, credited in the footer.
+- **News**: each panel lists recent deal headlines (headline, outlet, date, link only) and marks their dates on the spread chart; a "This week in the deals" strip sits under the board. Source: Yahoo Finance (the same source as the prices), refreshed daily and kept across runs, credited in the footer.
 
 Motion is reserved for the first draw of the rails, the drawer, and Replay. Everything respects `prefers-reduced-motion`.
 

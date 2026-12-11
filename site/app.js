@@ -322,7 +322,7 @@ function whatIf(d) {
 }
 
 function newsList(items) {
-  if (!items.length) return h("p", { class: "note", text: "No headlines about this deal in the last six months in the open news index." });
+  if (!items.length) return h("p", { class: "note", text: "No recent headlines name this company. The list fills in as news comes out." });
   return h("ul", { class: "news" }, items.map((n) => h("li", {},
     h("a", { href: n.url, target: "_blank", rel: "noopener", text: n.t }),
     h("small", { text: `${n.src}, ${fmtDate(n.d)}` }))));
@@ -655,7 +655,7 @@ function render(D) {
   if (dl) pick(dl); else if (co) openDrawer(companyDetail(co), ["company", co.ticker]);
   document.getElementById("foot").replaceChildren(
     h("span", { text: `Built by Mohamad Assaad. Data generated ${D.meta.generated}.` }),
-    h("span", {}, "Headlines via ", h("a", { href: "https://www.gdeltproject.org/", target: "_blank", rel: "noopener", text: "the GDELT Project" }), ", linked to each publisher."),
+    h("span", { text: "Headlines via Yahoo Finance, linked to each publisher." }),
     h("a", { id: "repo-link", href: "https://github.com/Daassa05/takeover-radar", text: "Code and data on GitHub" }));
 }
 
