@@ -132,7 +132,7 @@ VIV.PA,Vivendi,France,Communication Services
 ENGI.PA,Engie,France,Utilities
 VIE.PA,Veolia,France,Utilities
 AI.PA,Air Liquide,France,Materials
-ARKEMA.PA,Arkema,France,Materials
+AKE.PA,Arkema,France,Materials
 CAP.PA,Capgemini,France,Technology
 DSY.PA,Dassault Systemes,France,Technology
 STMPA.PA,STMicroelectronics,France,Technology
@@ -182,7 +182,7 @@ SRG.MI,Snam,Italy,Utilities
 TRN.MI,Terna,Italy,Utilities
 NESN.SW,Nestle,Switzerland,Consumer Staples
 NOVN.SW,Novartis,Switzerland,Health Care
-ROG.SW,Roche,Switzerland,Health Care
+RO.SW,Roche,Switzerland,Health Care
 UBSG.SW,UBS Group,Switzerland,Financials
 ZURN.SW,Zurich Insurance,Switzerland,Financials
 ABBN.SW,ABB,Switzerland,Industrials
@@ -223,4 +223,3 @@ OMV.VI,OMV,Austria,Energy
 EBS.VI,Erste Group,Austria,Financials
 EDP.LS,EDP,Portugal,Utilities
 GALP.LS,Galp Energia,Portugal,Energy
-CRH.L,CRH,Ireland,Materials
