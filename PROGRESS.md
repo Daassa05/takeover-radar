@@ -1,21 +1,25 @@
 # Progress (for resuming the build)
 
-Last update: 10 Dec 2026, evening session.
+Last update: 11 Dec 2026.
+
+## Pivot (11 Dec 2026)
+The first version predicted takeover bids from past deals. Free data sources had prices for only 2 of the 67 past targets (Yahoo drops delisted companies; Stooq had none; EODHD's free plan covers one year), so the model could not be trained. The project now monitors **pending** deals, whose targets are still listed, which free data covers well.
 
 ## Done
-- [x] Curated real data lists in `data/`: 67 European public takeovers 2016-2025 (`deals.csv`), 12 Gulf investors with their European track record (`gulf_investors.csv`), 225 current European listed companies (`universe.csv`).
-- [x] Python pipeline in `radar/`: data download and cache (Yahoo Finance via yfinance, Ken French factors), point-in-time features, logistic model written from scratch with walk-forward validation, top-decile back-test with Fama-French and Newey-West regressions, event study with market model and refined announcement dates, Gulf-buyer fit score, JSON export.
-- [x] Tests on synthetic prices (`tests/test_pipeline.py`): all pass. Synthetic data is only used in tests, never on the site.
+- [x] `data/pending_deals.csv`: 10 live European deals (QIAGEN, Intertek, Pierre et Vacances, Delivery Hero, SEGRO, Mobico, Stroeer, Pricer, First Tin, Melrose) and 2 recently completed (Beazley, Spire), with sources.
+- [x] `radar/arb.py`: offer value (cash and share deals), beta-adjusted break price, spread, annualised return, implied probability, risk score, risk-model probability, Kelly sizing, Monte Carlo of the book (one-factor copula), announcement reaction study, daily spread history per deal.
+- [x] `radar/run.py` rewritten: arbitrage book + Gulf-fit screener (valuation and Gulf fit only). Old model files removed: `features.py`, `model.py`, `backtest.py`, `events.py`.
+- [x] Tests rewritten (`tests/test_pipeline.py`): 5 pass.
+- [x] Website rebuilt (deal ladder, book table, deal drawer, odds scatter, Monte Carlo, reactions, screener, method). Checked on synthetic preview data only, never shipped.
+- [x] README rewritten.
 
 ## Next
-- [x] Website in `site/` (index.html, style.css, app.js, embedded open-licence fonts): hero scatter (bid probability vs Gulf fit), sortable/filterable screener with a company drawer explaining each score, back-test, event study, model diagnostics, Gulf capital, method and limits. Light and dark mode, mobile layout. Layout checked on a synthetic preview only (never shipped).
-- [x] GitHub Actions workflow `.github/workflows/update.yml`: tests, data download, model run, commit of `site/data/radar.json`, deploy to GitHub Pages; runs every Monday and on demand.
-- [ ] First real run (on GitHub Actions, or on the Mac with `python3 -m radar.run`), then check: which deal tickers Yahoo still has (`meta.deals_with_prices`), refined announcement dates, model coefficients.
-- [ ] After the first real run: look at the real numbers together (coefficients, AUC, back-test) and adjust the copy and any feature that misbehaves.
-- [ ] Put the real GitHub repository link in the footer (`site/app.js`, id `repo-link`) and a LinkedIn link.
-- [ ] README polish for LinkedIn, screenshots of the live site.
+- [ ] Mo: upload changed files to GitHub, delete the four old model files there, then run the workflow.
+- [ ] After the first real run: check every deal priced (`meta.priced_deals`), check tickers that failed, sanity-check spreads against the news.
+- [ ] Update deal terms when news comes out (Melrose firm offer deadline 6 Jan 2027; Stroeer offer document; completions).
+- [ ] Optional: remove `radar/coverage.py` and `.github/workflows/coverage.yml` (no longer used).
+- [ ] Add LinkedIn link in the footer.
 
-## Known limits to remember
-- Yahoo may no longer serve prices for some delisted targets; those deals drop out of the model and event study (reported on the site).
-- Training universe = today's listed companies + past targets: survivorship bias (firms that disappeared for other reasons are missing). Stated in the methodology.
-- Valuation ratios are today's snapshot only, so they are shown on the screener but not used to train the model.
+## Known limits
+- Ticker, expected close and undisturbed price for Pricer, First Tin and Stroeer partly from secondary coverage; verify against the offer documents.
+- `data/deals.csv` (67 historical deals) is kept as a reference list but no longer used by the pipeline.

@@ -1,75 +1,68 @@
 # Takeover Radar
 
-**Which listed European companies are most likely to receive a takeover bid, and which of them fit what Gulf investors buy?**
+**Live merger arbitrage on European takeovers, with a Gulf-capital lens.**
 
-**Live site: [daassa05.github.io/takeover-radar](https://daassa05.github.io/takeover-radar/)** (data refreshed automatically every Monday)
+**Live site: [daassa05.github.io/takeover-radar](https://daassa05.github.io/takeover-radar/)** (prices refreshed automatically every Monday)
 
-Takeover Radar is a quantitative screener for European public M&A. For about 225 large listed European companies, it estimates the probability of a takeover bid within the next 12 months. It then tests whether that signal would have made money, measures how target share prices react when a bid is announced, and ranks companies by how well they match the deals that Gulf sovereign funds and strategic buyers have done in Europe.
+When a company agrees to be bought, its shares usually trade a little below the offer price until the deal closes. That gap, the spread, is the reward for waiting and for the risk that the deal falls apart. Merger arbitrage is the business of pricing that risk.
 
-Everything runs on free, public data, and every model is written from scratch so each number can be traced back to its formula.
+Takeover Radar tracks every pending takeover of a listed European company that it covers and answers, for each one:
+
+1. **How much is left on the table?** The spread to the offer, and what it is worth per year.
+2. **What does the market think the odds are?** The completion probability implied by the price.
+3. **What could go wrong?** A transparent risk score built from the deal's conditions.
+4. **How would a book of these trades behave?** Position sizing and a Monte Carlo of the whole portfolio.
+
+A second tool ranks today's listed European companies by how closely they match what Gulf sovereign funds and strategic buyers have been buying in Europe.
+
+Everything runs on free, public data. Every formula is written by hand so each number can be traced.
 
 ---
 
 ## Why this project
 
-Gulf capital has become one of the most active sources of cross-border investment in Europe. Recent examples include ADNOC's takeover of Covestro, Sidara's acquisition of John Wood Group, the Kuwaiti-backed purchase of John Menzies, and ADIA's role in the take-private of Hargreaves Lansdown.
+Gulf capital now appears in a growing share of European take-privates, either leading the deal or co-investing alongside private equity. Examples among the deals tracked here: Mubadala Capital's offer for Pierre et Vacances, and ADIA and Mubadala co-investing in EQT's offers for Intertek and QIAGEN.
 
-Most screeners stop at "this company looks cheap". This one asks three sharper questions:
-
-1. **Is a bid likely?** A statistical model trained on real European takeovers.
-2. **Is it worth anything to an investor?** A portfolio back-test with proper risk adjustment.
-3. **Who would buy it?** A lens built from Gulf buyers' actual track record in Europe.
+Watching live deals is also the most honest test of a model: there is no back-test to tune, only prices that move every day.
 
 ---
 
 ## What is inside
 
-### 1. Takeover probability model
-- **Method:** a logistic regression estimated by Newton-Raphson, written by hand rather than called from a library. Standard errors, z-statistics and odds ratios come from the inverse Hessian.
-- **Data:** a monthly panel of companies from 2013 onwards. The target is "receives a takeover announcement within the next 12 months".
-- **Features:** 12-month momentum, last month's return, volatility, distance from the 12-month high, size measured by traded value, momentum relative to the sector, recent takeover activity in the same sector, and London listing.
-- **No look-ahead:** every feature only uses prices known at that date. Valuation ratios are today's snapshot, so they are shown on the screener but never used for training.
-- **Validation:** walk-forward. Each year is scored by a model trained only on earlier years, and judged with the out-of-sample AUC and a decile calibration chart.
+### 1. Deal database (`data/pending_deals.csv`)
+Hand-curated from company announcements and press coverage, with a source link per deal: target, acquirer, buyer type, Gulf involvement, cash or share consideration, offer price, announcement date, undisturbed price and date, expected closing date, conditions, minimum acceptance and status (firm or possible). Recently completed deals are kept as a record.
 
-### 2. Portfolio back-test
-- **Rule:** every month, buy an equal-weighted portfolio of the 10% of companies with the highest out-of-sample bid probability and hold it for one month. The benchmark is the equal-weighted universe.
-- **Reported:** annual return and volatility, Sharpe ratio, maximum drawdown, and hit rate (how often held names really received a bid).
-- **Risk adjustment:** regression on the European Fama-French factors (market, size, value, momentum), with Newey-West standard errors that allow for autocorrelation.
+### 2. Arbitrage engine (`radar/arb.py`)
+- **Offer value:** cash per share plus any dividend shareholders keep. Share offers are revalued every day with the acquirer's price and the exchange rate.
+- **Break price:** where the shares would probably trade if the deal failed: the undisturbed price, moved by the market since then and scaled by the stock's beta (estimated on the year before any news, Blume-adjusted).
+- **Spread and annual return:** `offer / price - 1`, compounded to a yearly figure using the expected closing date.
+- **Implied probability:** `(price - break price) / (offer - break price)`.
+- **Risk score (0 to 100):** regulatory exposure, firm versus possible offer, hostile versus agreed, payment in shares, time to close. Each part is shown on the site.
+- **Sizing:** Kelly fraction for a two-outcome trade (win the spread or lose the drop to the break price), held at half-Kelly and capped at 20% per deal.
+- **Monte Carlo:** 20,000 simulated futures of the whole book. Deal breaks are linked through one common factor (a one-factor Gaussian copula), because a market sell-off tends to sink several deals at once.
 
-### 3. Event study of bid announcements
-- **Normal behaviour:** a market model estimated on trading days -250 to -30, against the STOXX Europe 600.
-- **Abnormal returns:** measured from day -20 to day +5, split into the run-up before the announcement (a sign of leaks or anticipation) and the jump on announcement day and the day after.
-- **Date refinement:** when a deal date is only known to the month, day 0 is set to the largest abnormal move nearby.
+### 3. Announcement reaction
+The return above the market around the first public news, averaged over all deals and separately for Gulf-backed deals, plus the share of the final premium already captured the day after the news.
 
-### 4. Gulf-buyer lens
-- **Score:** a transparent score from 0 to 100, built from three parts:
-  - sector match with Gulf investors' focus sectors (50 points);
-  - deal size within the usual ticket of about €2 to 60 billion (30 points);
-  - markets where Gulf buyers have already completed deals or hold large stakes (20 points).
-- **Source:** a hand-collected list of 12 Gulf investors and their European track record.
+### 4. Gulf-fit screener (`radar/gulf.py`)
+A transparent score from 0 to 100 for about 225 listed European companies: sector match with Gulf investors' focus sectors (50 points), ticket size within roughly €2 to 60 billion (30 points) and markets where Gulf buyers already invest (20 points). Shown with valuation context (EV/EBITDA, net debt, price to book, 12-month return).
 
 ---
 
 ## The website
 
-A static site with no backend and no tracking, built in plain HTML, CSS and JavaScript:
+A static site with no backend and no tracking, in plain HTML, CSS and JavaScript:
 
-- **Headline chart:** each company is a dot plotted by bid probability against Gulf-buyer fit.
-- **Screener:** a sortable, filterable table. Click any company to see why the model scores it as it does, feature by feature, along with its valuation and its Gulf-fit breakdown.
-- **Analysis sections:** back-test, event study, model diagnostics, and a section on Gulf capital in Europe.
-- **Method and limits:** stated openly on the page itself.
+- **Headline chart:** for each deal, where the price sits between the break price and the offer.
+- **The book:** a sortable table; click a deal to see its spread over time, the probability priced in, the risk breakdown, the conditions and the source.
+- **Market odds against the risk model**, the **Monte Carlo** distribution, **announcement reactions** and the **Gulf screener**.
+- **Method and limits**, stated on the page.
 
 ---
 
 ## How it stays up to date
 
-A GitHub Actions workflow runs every Monday. It:
-
-1. runs the test suite;
-2. downloads fresh prices and factor data;
-3. re-estimates every model;
-4. writes the results to `site/data/radar.json`;
-5. publishes the site to GitHub Pages.
+A GitHub Actions workflow runs every Monday: it runs the tests, downloads fresh prices, recomputes everything, writes `site/data/radar.json` and publishes the site to GitHub Pages. Deal terms are updated by editing `data/pending_deals.csv`.
 
 ---
 
@@ -78,45 +71,25 @@ A GitHub Actions workflow runs every Monday. It:
 ```bash
 git clone https://github.com/Daassa05/takeover-radar.git
 cd takeover-radar
-python3 -m pip install -r requirements.txt
-python3 -m radar.run                     # downloads data, writes site/data/radar.json
-python3 -m http.server -d site 8000      # then open http://localhost:8000
-python3 -m pytest                        # tests
+pip install -r requirements.txt
+python -m pytest              # tests on synthetic prices
+python -m radar.run --refresh # downloads prices and writes site/data/radar.json
+cd site && python -m http.server 8000   # open http://localhost:8000
 ```
-
-## Project structure
-
-```
-data/            hand-collected lists: past takeovers, Gulf investors, company universe
-radar/
-  data.py        downloads and caches prices, valuation snapshots and factor data
-  features.py    monthly point-in-time features and takeover labels
-  model.py       logistic regression from scratch, walk-forward validation, AUC, calibration
-  backtest.py    portfolio returns, risk metrics, factor regressions with Newey-West errors
-  events.py      market-model event study around announcements
-  gulf.py        Gulf-buyer fit score
-  run.py         runs everything and exports the results for the website
-site/            the public website
-tests/           tests of the full pipeline and of each estimator
-```
-
-## Data sources
-
-- **Prices and current valuation ratios:** Yahoo Finance, through the `yfinance` library.
-- **Factor returns:** Kenneth R. French Data Library, European factors.
-- **Takeovers and Gulf investors:** compiled by hand from public announcements (`data/deals.csv`, `data/gulf_investors.csv`).
-
-## Limitations
-
-- **Small sample.** Public takeovers are rare events, so coefficients have wide confidence intervals and accuracy varies from year to year. Both are shown on the site rather than hidden.
-- **Survivorship bias.** The universe is today's listed companies plus past targets. Firms that left the market for other reasons are missing.
-- **Data coverage.** Some delisted targets no longer have price history on Yahoo Finance, so they drop out. The site reports how many deals were usable.
-- **The Gulf lens is a heuristic.** It summarises public deal history; it does not predict who will bid.
-
-## Author
-
-**Mohamad Assaad**, M1 in Economic Analysis and Policy (Econometrics and Statistics), University of Strasbourg. My interest is cross-border M&A and investment between the Gulf and Europe.
 
 ---
 
-*This is a research and learning project. Nothing in it is investment advice or a recommendation about any security.*
+## Limits
+
+- Deal terms are entered by hand. Some expected closing dates and undisturbed prices are estimates and are marked as such in the data.
+- The break price is a model. Failed targets often trade above their undisturbed price, so the downside shown is conservative.
+- The risk model's prior and weights are stated assumptions, not fitted values.
+- Annual returns flatter short deals, and delays are the most common way an arbitrage trade disappoints.
+- Trading costs, borrowing costs for hedging share offers, taxes and liquidity are ignored.
+- Not investment advice: this is a student project that demonstrates a method.
+
+---
+
+## Author
+
+Mohamad Assaad, M1 in economics and econometrics, Université de Strasbourg. Interested in cross-border M&A between Gulf capital markets and Europe.
