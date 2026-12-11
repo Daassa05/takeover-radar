@@ -1,0 +1,16 @@
+Takeover Radar: written analysis and hand-built data
+Copyright (c) 2026 Mohamad Assaad
+
+The written analysis (site/data/analysis.json) and the hand-built data files
+(data/*.csv) are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0).
+
+You are free to share and adapt this material for any purpose, provided you
+give appropriate credit to Mohamad Assaad, link to
+https://github.com/Daassa05/takeover-radar, and indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Market prices and news headlines shown on the site belong to their providers
+and are not covered by this license or by the MIT license for the code.
+The analysis is a student project and is not investment advice.
