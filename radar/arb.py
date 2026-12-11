@@ -300,13 +300,27 @@ def announcement_study(deals_df: pd.DataFrame, px: Prices, pre: int = 20, post: 
         ar = (window.pct_change() - mwin.pct_change()).iloc[1:]
         car = ar.cumsum()
         rel = list(range(-pre, -pre + len(car)))
-        offer = r["cash_per_share"] + r["dividend_kept"]
+        # The offer as it stood on the news day: a share offer is valued with the acquirer's
+        # price and the exchange rate of that day, never with its cash part alone.
+        if r["share_ratio"]:
+            acq = px.close(r["acquirer_ticker"]) if r["acquirer_ticker"] else None
+            fx_t = fx_ticker(r["acquirer_currency"], r["currency"])
+            fx_s = px.close(fx_t) if fx_t else None
+            a_px = _at(acq, idx[t0]) if acq is not None else None
+            f_px = _at(fx_s, idx[t0]) if fx_s is not None else None
+            offer = offer_value(r, a_px, f_px) if a_px is not None and (fx_t is None or f_px is not None) else None
+        else:
+            offer = r["cash_per_share"] + r["dividend_kept"]
         day1 = _at(stock, idx[min(t0 + 1, len(idx) - 1)])
-        captured = (day1 - r["undisturbed_price"]) / (offer - r["undisturbed_price"]) if offer and offer > r["undisturbed_price"] and not r["share_ratio"] else None
+        ok_offer = offer is not None and offer > r["undisturbed_price"]
+        captured = (day1 - r["undisturbed_price"]) / (offer - r["undisturbed_price"]) if ok_offer else None
+        # When the unaffected date sits months before the news, the price ran up on leaks and
+        # rumours in between, so the day-one share is not comparable with the other deals.
+        run_up = bool((first - r["undisturbed_date"]).days > 45)
         rows.append({"ticker": r["ticker"], "target": r["target"], "gulf_link": r["gulf_link"],
                      "car_day1": float(car.iloc[min(pre + 1, len(car) - 1)]) if len(car) > pre else None,
-                     "premium": offer / r["undisturbed_price"] - 1 if offer else None,
-                     "captured_day1": captured})
+                     "premium": offer / r["undisturbed_price"] - 1 if ok_offer else None,
+                     "captured_day1": captured, "run_up": run_up})
         paths.append(pd.Series(car.values, index=rel, name=r["ticker"]))
     if not paths:
         return {"deals": [], "average_path": []}

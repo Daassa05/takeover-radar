@@ -11,6 +11,8 @@ Each pending deal is a horizontal line from the **break price** to the **offer**
 - Blue segment from the dot to the offer: the spread still to be earned.
 - Dark vertical tick: the offer.
 
+The odds chart reuses the same marks: one row per deal, a blue dot for the chance priced in by the market and a grey ring for the risk model, sorted by the gap.
+
 The same drawing is used on the deal board (all rails share one scale, so they can be compared), in each deal's detail panel (larger, with labels) and in the favicon. On first load the rails draw once from the break price to the offer, staggered by row; under reduced motion they appear complete.
 
 ## Colour

@@ -95,4 +95,6 @@ def test_full_run_writes_strict_json(fake_cache):
     assert 0 <= book["p_loss"] <= 1
     assert sum(book["hist"]["counts"]) == book["n"]
     assert back["arb"]["reaction"]["n"] >= 8
+    for r in back["arb"]["reaction"]["deals"]:          # no impossible premia (the SEGRO bug)
+        assert r["premium"] is None or r["premium"] > 0
     assert len(back["screener"]) == len(result["screener"]) > 100

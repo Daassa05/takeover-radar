@@ -131,36 +131,32 @@ function lineChart({ x: xs, series, yFormat, xFormat = (v) => v, height = 260, z
   return svg;
 }
 
-function probScatter(deals, onPick) {
-  const W = 640, H = 470, L = 64, R = 16, T = 16, B = 50;
-  const x = scale(0, 1, L, W - R), y = scale(0, 1, H - B, T);
-  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Market-implied versus risk-model completion probability per deal" });
-  for (const t of [0, 0.25, 0.5, 0.75, 1]) {
-    svg.append(s("line", { x1: x(t), x2: x(t), y1: T, y2: H - B, class: "axis" }));
-    svg.append(s("line", { x1: L, x2: W - R, y1: y(t), y2: y(t), class: "axis" }));
+/** One row per deal: the completion chance the market prices in (blue dot) against the risk
+ *  model (grey ring), sorted by the gap. Replaces a scatter where most deals overlapped. */
+function oddsRows(deals, onPick) {
+  const rows = deals.filter((d) => ok(d.implied_prob) && ok(d.model_prob))
+    .sort((a, b) => (b.model_prob - b.implied_prob) - (a.model_prob - a.implied_prob));
+  const lo = Math.max(0, Math.floor(Math.min(...rows.flatMap((d) => [d.implied_prob, d.model_prob])) * 10) / 10 - 0.05);
+  const W = 560, rowH = 34, T = 24, B = 34, L = 140, R = 62, H = T + B + rows.length * rowH;
+  const x = scale(lo, 1, L, W - R);
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Completion chance priced by the market against the risk model, one row per deal" });
+  for (const t of ticks(lo, 1, 5)) {
+    svg.append(s("line", { x1: x(t), x2: x(t), y1: T - 8, y2: H - B, class: "axis" }));
     svg.append(s("text", { x: x(t), y: H - B + 20, "text-anchor": "middle" }, pct(t, 0)));
-    svg.append(s("text", { x: L - 8, y: y(t) + 5, "text-anchor": "end" }, pct(t, 0)));
   }
-  svg.append(s("line", { x1: x(0), y1: y(0), x2: x(1), y2: y(1), class: "zero", "stroke-dasharray": "4 4" }));
-  svg.append(s("text", { x: (L + W - R) / 2, y: H - 8, "text-anchor": "middle" }, "Chance of completion priced by the market"));
-  svg.append(s("text", { x: 14, y: (T + H - B) / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${(T + H - B) / 2})` }, "Risk model"));
-  svg.append(s("text", { x: x(0.03), y: y(0.96), class: "small" }, "Market more worried than the model"));
-  svg.append(s("text", { x: x(0.97), y: y(0.04), "text-anchor": "end", class: "small" }, "Market more confident"));
-  const pts = deals.filter((d) => ok(d.implied_prob));
-  const placed = pts.map((d) => [x(d.implied_prob) - 9, y(d.model_prob) - 9, 18, 18]);
-  const clash = (b) => b[0] < L || b[0] + b[2] > W - R + 30 || placed.some((p) => b[0] < p[0] + p[2] && p[0] < b[0] + b[2] && b[1] < p[1] + p[3] && p[1] < b[1] + b[3]);
-  pts.forEach((d) => {
-    const c = s("circle", { cx: x(d.implied_prob), cy: y(d.model_prob), r: 8, class: d.gulf_link === "none" ? "dot" : "dot gulf", tabindex: 0, role: "button", "aria-label": `${d.target}: open details` });
-    hover(c, `<b>${esc(d.target)}</b>Market ${pct(d.implied_prob, 0)} · risk model ${pct(d.model_prob, 0)}<br>Risk score ${d.risk} of 100`);
-    activate(c, () => onPick(d));
-    svg.append(c);
-    const name = d.target.split(" ")[0], w = name.length * 7 + 4, cx = x(d.implied_prob), cy = y(d.model_prob);
-    for (const [lx, ly, anchor] of [[cx + 12, cy + 4, "start"], [cx - 12, cy + 4, "end"], [cx, cy - 14, "middle"], [cx, cy + 23, "middle"],
-      [cx + 10, cy - 12, "start"], [cx - 10, cy - 12, "end"], [cx + 10, cy + 20, "start"], [cx - 10, cy + 20, "end"], [cx, cy - 29, "middle"], [cx, cy + 38, "middle"]]) {
-      const bx = anchor === "start" ? lx : anchor === "end" ? lx - w : lx - w / 2, box = [bx, ly - 12, w, 15];
-      if (clash(box)) continue;
-      placed.push(box); svg.append(s("text", { x: lx, y: ly, "text-anchor": anchor, class: "small" }, name)); break;
-    }
+  svg.append(s("text", { x: W - R + 10, y: T - 10 }, "Gap"));
+  rows.forEach((d, i) => {
+    const y = T + i * rowH + rowH / 2, xm = x(d.implied_prob), xr = x(d.model_prob), gap = d.model_prob - d.implied_prob;
+    const g = s("g", { class: "row", tabindex: 0, role: "button", "aria-label": `${d.target}: market ${pct(d.implied_prob, 0)}, risk model ${pct(d.model_prob, 0)}. Open details` });
+    g.append(s("rect", { x: 0, y: y - rowH / 2, width: W, height: rowH, class: "hit" }));
+    g.append(s("text", { x: L - 14, y: y + 5, "text-anchor": "end", class: "label" + (d.gulf_link !== "none" ? " gulf-name" : "") }, d.target));
+    g.append(s("line", { x1: Math.min(xm, xr), x2: Math.max(xm, xr), y1: y, y2: y, class: "gapline" }));
+    g.append(s("circle", { cx: xr, cy: y, r: 6, class: "ring" }));
+    g.append(s("circle", { cx: xm, cy: y, r: 6.5, class: "price" }));
+    g.append(s("text", { x: W - R + 10, y: y + 5, class: "value" }, (gap >= 0 ? "+" : "−") + Math.abs(gap * 100).toFixed(0) + " pts"));
+    hover(g, `<b>${esc(d.target)}</b>Market ${pct(d.implied_prob, 0)} · risk model ${pct(d.model_prob, 0)}<br>Risk score ${d.risk} of 100`);
+    activate(g, () => onPick(d));
+    svg.append(g);
   });
   return svg;
 }
@@ -188,21 +184,48 @@ function histogram(book) {
 // ------------------------------------------------------------------ drawer
 const drawer = document.getElementById("drawer"), drawerBody = document.getElementById("drawer-body"), scrim = document.getElementById("scrim");
 let lastFocus = null;
-function openDrawer(node) {
+function setParam(k, v) {
+  const u = new URL(location.href);
+  if (v) u.searchParams.set(k, v); else u.searchParams.delete(k);
+  history.replaceState(null, "", u);
+}
+function openDrawer(node, param) {
   lastFocus = document.activeElement;
+  if (param) setParam(param[0], param[1]);
+  app.inert = true;
   drawerBody.replaceChildren(node);
   scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add("on"));
   drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); drawer.scrollTop = 0; drawer.focus();
 }
 function closeDrawer() {
+  setParam("deal", null); setParam("company", null); app.inert = false;
   drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); scrim.classList.remove("on"); hideTip();
   setTimeout(() => { if (!drawer.classList.contains("open")) scrim.hidden = true; }, 260);
   if (lastFocus) lastFocus.focus();
 }
 document.getElementById("drawer-close").addEventListener("click", closeDrawer);
 scrim.addEventListener("click", closeDrawer);
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer(); });
+document.addEventListener("keydown", (e) => {
+  if (!drawer.classList.contains("open")) return;
+  if (e.key === "Escape") { closeDrawer(); return; }
+  if (e.key === "Tab") {                                   // keep focus inside the open panel
+    const f = [...drawer.querySelectorAll("button, a[href], [tabindex]:not([tabindex='-1'])")].filter((n) => !n.closest("[hidden]"));
+    if (!f.length) return;
+    const firstEl = f[0], lastEl = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === firstEl || document.activeElement === drawer)) { e.preventDefault(); lastEl.focus(); }
+    else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); firstEl.focus(); }
+  }
+});
 
+function copyLink() {
+  const b = h("button", { class: "more", type: "button", text: "Copy link to this deal" });
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(location.href); b.textContent = "Link copied"; }
+    catch { b.textContent = "Copy the address bar to share this deal"; }
+    setTimeout(() => { b.textContent = "Copy link to this deal"; }, 2200);
+  });
+  return h("p", {}, b);
+}
 function dealDetail(d) {
   const hist = d.history || [];
   const parts = Object.entries(d.risk_parts || {});
@@ -232,6 +255,7 @@ function dealDetail(d) {
     d.notes ? h("p", { class: "note", text: d.notes }) : null,
     h("p", { class: "note", text: `Announced ${fmtDate(d.announced)}. Undisturbed price ${money(d.undisturbed_price, d.currency)} on ${fmtDate(d.undisturbed_date)}, so the offer is a ${pct(d.premium, 0)} premium.` }),
     d.source ? h("p", {}, h("a", { href: d.source, target: "_blank", rel: "noopener", text: "Read the source for the terms" })) : null,
+    copyLink(),
   );
 }
 
@@ -266,7 +290,7 @@ function board(deals, onPick) {
   const cols = [
     ["target", "Deal", "", (d) => h("td", { class: "co" },
       h("b", {}, d.target, d.status === "possible" ? h("span", { class: "flag soft", text: "possible" }) : null, d.gulf_link !== "none" ? h("span", { class: "flag", text: "Gulf" }) : null),
-      h("small", { text: d.acquirer }))],
+      h("small", { class: "clip", title: d.acquirer, text: d.acquirer }))],
     ["spread", "From break to offer", "rail-head", (d, i) => h("td", { class: "rail" }, rail(d, lo, hi, { i }))],
     ["annualised", "Per year", "num", (d) => h("td", { class: "num big" + (d.annualised < 0 ? " neg" : ""), text: pct(d.annualised) })],
     ["spread", "Spread", "num hide-sm", (d) => h("td", { class: "num hide-sm", text: pct(d.spread) })],
@@ -275,11 +299,15 @@ function board(deals, onPick) {
     ["risk", "Risk", "num hide-md", (d) => h("td", { class: "num hide-md", text: d.risk })],
     ["expected_close", "Close", "num hide-md", (d) => h("td", { class: "num hide-md", text: monthYear(d.expected_close) })],
   ];
-  let key = "annualised", dir = -1, first = true;
+  const HINT = { annualised: "The spread as a yearly rate, if the deal closes on the expected date",
+    spread: "How far the price sits below the offer", downside: "The fall to the break price if the deal fails",
+    implied_prob: "The chance of completion implied by today's price", risk: "0 to 100, from the deal's conditions: regulation, offer status, hostility, payment in shares, time to close",
+    expected_close: "Expected completion date, from the companies or estimated", target: "Target company and buyer" };
+  let key = "annualised", dir = -1, first = true, onlyGulf = false;
   const tbody = h("tbody"), head = h("tr");
   const val = (d, k) => k === "expected_close" ? Date.parse(d[k] || "2100-01-01") : (d[k] ?? -1e9);
   function draw() {
-    const rows = [...priced].sort((a, b) => (val(a, key) > val(b, key) ? 1 : -1) * dir);
+    const rows = priced.filter((d) => !onlyGulf || d.gulf_link !== "none").sort((a, b) => (val(a, key) > val(b, key) ? 1 : -1) * dir);
     tbody.classList.toggle("drawn", first); first = false;
     tbody.replaceChildren(...rows.map((d, i) => {
       const tr = h("tr", { tabindex: 0, "aria-label": `${d.target}: open details` }, cols.map((c) => c[3](d, i)));
@@ -294,17 +322,25 @@ function board(deals, onPick) {
           h("span", { class: "at-offer", style: `left:${(x(1) / W * 100).toFixed(2)}%`, text: "Offer" })));
       }
       return h("th", { class: cls, scope: "col", "aria-sort": k === key ? (dir > 0 ? "ascending" : "descending") : null },
-        h("button", { type: "button", text: label, onclick: () => { dir = key === k ? -dir : (k === "target" || k === "expected_close" || k === "risk" ? 1 : -1); key = k; draw(); } }));
+        h("button", { type: "button", text: label, title: HINT[k], "aria-description": HINT[k], onclick: () => { dir = key === k ? -dir : (k === "target" || k === "expected_close" || k === "risk" ? 1 : -1); key = k; draw(); } }));
     }));
   }
   draw();
+  const segAll = h("button", { type: "button", "aria-pressed": "true", text: "All deals" });
+  const segGulf = h("button", { type: "button", "aria-pressed": "false", text: "Gulf-backed" });
+  const setGulf = (v) => { onlyGulf = v; segAll.setAttribute("aria-pressed", String(!v)); segGulf.setAttribute("aria-pressed", String(v)); draw(); };
+  segAll.addEventListener("click", () => setGulf(false)); segGulf.addEventListener("click", () => setGulf(true));
   return h("div", { class: "board" },
     h("div", { class: "board-head" },
       h("h2", { text: "The deal board" }),
+      h("div", { class: "seg", role: "group", "aria-label": "Show deals" }, segAll, segGulf),
       h("div", { class: "key", "aria-hidden": "true" },
         h("span", {}, h("i", { class: "ring-k" }), "Break price (model)"),
         h("span", {}, h("i", { class: "dot" }), "Today's price"),
         h("span", {}, h("i", { class: "tick" }), "Offer"))),
+    h("p", { class: "defs" }, h("b", { text: "Per year" }), " the spread as a yearly rate if the deal closes on time. ",
+      h("b", { text: "If it breaks" }), " the fall to the break price. ", h("b", { text: "Priced in" }), " the completion chance in today's price. ",
+      h("b", { text: "Risk" }), " a score from 0 to 100 built from the deal's conditions."),
     h("div", { class: "table-wrap" }, h("table", {}, h("thead", {}, head), tbody)));
 }
 
@@ -331,11 +367,13 @@ function screenerSection(rows) {
         h("td", { class: "num", text: bn(r.market_cap_eur) }),
         h("td", { class: "num hide-sm", text: ok(r.ev_ebitda) ? fx(r.ev_ebitda) + "×" : "n/a" }),
         h("td", { class: "num hide-md", text: signed(r.mom_12m, 0) }));
-      activate(tr, () => openDrawer(companyDetail(r)));
+      activate(tr, () => openDrawer(companyDetail(r), ["company", r.ticker]));
       return tr;
     }));
   }
-  for (const el of [q, sec, cty]) el.addEventListener("input", () => { shown = 20; draw(); });
+  const P = new URLSearchParams(location.search);
+  q.value = P.get("q") || ""; sec.value = sectors.includes(P.get("sector")) ? P.get("sector") : ""; cty.value = countries.includes(P.get("country")) ? P.get("country") : "";
+  for (const el of [q, sec, cty]) el.addEventListener("input", () => { shown = 20; setParam("q", q.value.trim()); setParam("sector", sec.value); setParam("country", cty.value); draw(); });
   draw();
   return h("div", { class: "panel" },
     h("div", { class: "filters" }, q, sec, cty, count),
@@ -347,16 +385,18 @@ function screenerSection(rows) {
 
 function render(D) {
   const A = D.arb, deals = A.deals.filter((d) => !d.error), book = A.book, R = A.reaction;
-  const pick = (d) => openDrawer(dealDetail(d));
+  const pick = (d) => openDrawer(dealDetail(d), ["deal", d.ticker]);
   const med = (a) => { const v = a.filter(ok).sort((p, q) => p - q); return v.length ? v[Math.floor(v.length / 2)] : null; };
   const gulfDeals = deals.filter((d) => d.gulf_link !== "none");
 
   document.getElementById("stamp").textContent = `Prices ${fmtDate(D.meta.as_of)}`;
-  document.getElementById("lead").replaceChildren(
+  document.getElementById("lead").replaceChildren(...[
     h("h1", { text: `${words(deals.length)} European takeovers are still pending. Here is what each one pays, and what it risks.` }),
     h("p", {}, "The median deal pays ", h("b", { text: pct(med(deals.map((d) => d.annualised)), 1) + " a year" }), " to wait for the close. ",
       h("b", { text: words(gulfDeals.length) }), gulfDeals.length === 1 ? " has" : " have", " Gulf money in the buyer group. Prices from ",
-      h("b", { text: fmtDate(D.meta.as_of) }), ", refreshed every Monday."));
+      h("b", { text: fmtDate(D.meta.as_of) }), ", refreshed every Monday."),
+    D.meta.as_of && (Date.now() - Date.parse(D.meta.as_of + "T00:00:00Z")) / 864e5 > 10
+      ? h("p", { class: "stale", role: "status", text: `These prices are more than ten days old: the weekly update has not run since ${fmtDate(D.meta.as_of)}.` }) : null].filter(Boolean));
 
   const boardEl = board(deals, pick);
   const closed = A.closed.length ? h("p", { class: "note", text: "Recently completed: " + A.closed.map((c) => `${c.target} (${c.acquirer}, ${money(c.cash_per_share + c.dividend_kept, c.currency)})`).join("; ") + "." }) : null;
@@ -365,7 +405,9 @@ function render(D) {
     h("h2", { class: "sec", text: "What the market prices in, and what the paperwork says" }),
     h("p", { class: "lede", text: "A spread can be read as a probability: how far the price has travelled from the break price towards the offer. Set against a risk model built from each deal's conditions, the gap shows where the market is more nervous, or more relaxed, than the documents suggest." }),
     h("div", { class: "cols" },
-      h("div", { class: "figure" }, h("h3", { text: "Market odds against the risk model" }), h("p", { class: "cap", text: "Orange: Gulf money in the buyer group. Select a dot for the deal." }), probScatter(deals, pick)),
+      h("div", { class: "figure" }, h("h3", { text: "Market odds against the risk model" }),
+        h("div", { class: "legend" }, h("span", {}, h("i", { class: "kdot" }), "Priced in by the market"), h("span", {}, h("i", { class: "kring" }), "Risk model"), h("span", {}, h("i", { class: "kgulf" }), "Gulf money in the buyer group")),
+        h("p", { class: "cap", text: "Top rows: the market is more worried than the model. Select a deal for its details." }), oddsRows(deals, pick)),
       h("div", { class: "side" }, h("h3", { text: "How the two numbers are built" }),
         h("p", { text: "Priced in = (price − break price) ÷ (offer − break price). The break price is the undisturbed share price, moved by the market since then and scaled by the stock's own beta, measured over the year before any news." }),
         h("p", { text: `Risk model = a prior of ${pct(A.assumptions.prior.firm, 0)} for a firm offer (${pct(A.assumptions.prior.possible, 0)} for a possible one), minus up to ${pct(A.assumptions.risk_penalty, 0)} for the risk score:` }),
@@ -374,7 +416,7 @@ function render(D) {
 
   const sim = book.n ? h("section", { id: "simulation" },
     h("h2", { class: "sec", text: "Twenty thousand futures for the whole book" }),
-    h("p", { class: "lede", text: `Each deal is held at half its Kelly size, capped at ${pct(book.cap, 0)}. The simulation decides which deals close, with failures linked through a shared market shock, because bad news tends to arrive together.` }),
+    h("p", { class: "lede", text: `Each deal is held at half its Kelly size (the bet size that grows money fastest for given odds, halved because the odds are uncertain), capped at ${pct(book.cap, 0)}. The simulation decides which deals close, with failures linked through a shared market shock, because bad news tends to arrive together.` }),
     h("div", { class: "cols" },
       h("div", { class: "figure" }, h("h3", { text: "Return of the book to each deal's close" }), h("p", { class: "cap", text: "Grey bars are losses." }), histogram(book)),
       h("div", { class: "side" }, h("h3", { text: "What the simulation says" }),
@@ -400,8 +442,8 @@ function render(D) {
           yFormat: (v) => signed(v, 0), xFormat: (t) => (t > 0 ? "+" : "") + t, zero: 0 })),
       h("div", { class: "side" }, h("h3", { text: "Premium, and how much of it came on day one" }),
         h("table", { class: "why" }, h("thead", {}, h("tr", {}, h("th", { text: "Target" }), h("th", { class: "num", text: "Premium" }), h("th", { class: "num", text: "Day one" }))),
-          h("tbody", {}, R.deals.map((r) => h("tr", {}, h("td", { text: r.target }), h("td", { class: "num", text: pct(r.premium, 0) }), h("td", { class: "num", text: pct(r.captured_day1, 0) }))))),
-        h("p", { class: "note", text: "Day one: the share of the final premium already in the price the day after the first public news." })))) : null;
+          h("tbody", {}, R.deals.map((r) => h("tr", {}, h("td", { text: r.target }), h("td", { class: "num", text: pct(r.premium, 0) }), h("td", { class: "num", text: ok(r.captured_day1) ? pct(r.captured_day1, 0) + (r.run_up ? "*" : "") : "n/a" }))))),
+        h("p", { class: "note", text: "Day one: the share of the final premium already in the price the day after the first public news." + (R.deals.some((r) => r.run_up) ? " * The price had already risen on reports for weeks before this date, so the figure is not comparable with the others." : "") })))) : null;
 
   const scr = h("section", { id: "screener" },
     h("h2", { class: "sec", text: "Who could be next: the Gulf-fit screener" }),
@@ -428,7 +470,11 @@ function render(D) {
        ["Open source", "All the code and data lists are on GitHub, and every number on this page can be rebuilt with one command."]]
         .map(([t, d]) => h("div", {}, h("dt", { text: t }), h("dd", { text: d })))));
 
-  app.replaceChildren(boardEl, closed, odds, sim, react, scr, gulf, method);
+  app.replaceChildren(...[boardEl, closed, odds, sim, react, scr, gulf, method].filter(Boolean));
+  const P = new URLSearchParams(location.search);                       // open a shared link
+  const dl = deals.find((d) => d.ticker === P.get("deal"));
+  const co = D.screener.find((r) => r.ticker === P.get("company"));
+  if (dl) pick(dl); else if (co) openDrawer(companyDetail(co), ["company", co.ticker]);
   document.getElementById("foot").replaceChildren(
     h("span", { text: `Built by Mohamad Assaad. Data generated ${D.meta.generated}.` }),
     h("a", { id: "repo-link", href: "https://github.com/Daassa05/takeover-radar", text: "Code and data on GitHub" }));
