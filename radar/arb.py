@@ -43,7 +43,7 @@ RISK_WEIGHTS = {"regulatory": "5, 20 or 35 points", "offer status": "25 points i
 
 def load(path=None) -> pd.DataFrame:
     df = pd.read_csv(path or data.DATA / "pending_deals.csv",
-                     parse_dates=["announced", "undisturbed_date", "expected_close"])
+                     parse_dates=["announced", "undisturbed_date", "news_date", "expected_close"])
     for c in ("cash_per_share", "share_ratio", "dividend_kept", "min_acceptance"):
         df[c] = pd.to_numeric(df[c], errors="coerce").fillna(0.0)
     df["hostile"] = df["hostile"].fillna(0).astype(int)
@@ -240,8 +240,11 @@ def portfolio(deals: list[dict], n: int = 20000, rho: float = 0.25, cap: float =
     live = [d for d in deals if "error" not in d and d["status"] in LIVE and d["spread"] is not None]
     if not live:
         return {"deals": [], "n": 0}
-    raw = np.array([min(cap, 0.5 * d["kelly"]) for d in live])
-    weights = raw / raw.sum() if raw.sum() > 0 else np.full(len(live), 1 / len(live))
+    # Half-Kelly, capped per deal. Weights are NOT rescaled to 100%: whatever is not
+    # allocated stays in cash, so the cap really is a cap. Scaled down only if over 100%.
+    weights = np.array([min(cap, 0.5 * d["kelly"]) for d in live])
+    if weights.sum() > 1:
+        weights = weights / weights.sum()
     p = np.array([d["model_prob"] for d in live])
     gain = np.array([d["spread"] for d in live])
     loss = np.array([-d["downside"] for d in live])
@@ -260,6 +263,7 @@ def portfolio(deals: list[dict], n: int = 20000, rho: float = 0.25, cap: float =
     return {
         "n": n, "rho": rho, "cap": cap,
         "weights": [{"ticker": d["ticker"], "target": d["target"], "weight": float(w)} for d, w in zip(live, weights)],
+        "cash": float(max(0.0, 1 - weights.sum())),
         "expected": float(book.mean()), "median": float(np.median(book)),
         "p_loss": float((book < 0).mean()), "var5": float(np.quantile(book, 0.05)),
         "es5": float(book[book <= np.quantile(book, 0.05)].mean()),
@@ -280,9 +284,11 @@ def announcement_study(deals_df: pd.DataFrame, px: Prices, pre: int = 20, post: 
         market = px.close(market_for(r["ticker"]))
         if stock is None or market is None:
             continue
-        # The first public news is the trading day after the undisturbed date.
+        # Day 0 is the first public news (a leak, a possible-offer statement or the firm offer);
+        # without a recorded date, the trading day after the undisturbed date.
         idx = stock.index
-        after = idx[idx > r["undisturbed_date"]]
+        first = r["news_date"] if pd.notna(r.get("news_date")) else r["undisturbed_date"] + pd.Timedelta(days=1)
+        after = idx[idx >= first]
         if after.empty:
             continue
         t0 = idx.get_loc(after[0])
